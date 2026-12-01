@@ -215,7 +215,7 @@ const portfolioItems = [
     metric: 'Live SaaS',
     image: 'https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=800&q=80',
     description: 'Scalable business acceleration platform built for unified service management, real-time client performance tracking, and actionable revenue intelligence.',
-    liveUrl: 'https://ekonn.questdigiflex.ai',
+    liveUrl: 'https://crm.ekonn.in/',
     results: [
       'Unified multi-service dashboard for business performance',
       'Real-time metrics tracking and custom client reporting',

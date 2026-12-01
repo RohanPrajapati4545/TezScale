@@ -230,33 +230,6 @@ const Footer = ({ onOpenConsultation }) => {
 
         </div>
 
-        {/* Local Business Corridors & Specialized Industry Niches SEO Strip */}
-        <div className="py-6 border-b border-slate-800/60 text-left space-y-2.5">
-          <div className="flex flex-wrap items-center gap-x-2 gap-y-1 text-[11px] sm:text-xs text-slate-300">
-            <span className="font-bold text-slate-200 uppercase tracking-wider text-[10px]">Indore & MP Hubs:</span>
-            <span>Vijay Nagar</span> •
-            <span>Palasia</span> •
-            <span>AB Road</span> •
-            <span>Super Corridor</span> •
-            <span>Scheme 54</span> •
-            <span>Bhawarkua</span> •
-            <span>Rau</span> •
-            <span>Pithampur Industrial Area</span> •
-            <span>Sanwer Road</span> •
-            <span>Dewas</span> •
-            <span>Ujjain</span> •
-            <span>Bhopal</span>
-          </div>
-          <div className="flex flex-wrap items-center gap-x-2 gap-y-1 text-[11px] sm:text-xs text-slate-300">
-            <span className="font-bold text-slate-200 uppercase tracking-wider text-[10px]">Industry Niches:</span>
-            <span>Medical Clinics & Doctors</span> •
-            <span>Real Estate Developers & Builders</span> •
-            <span>Industrial Manufacturing & Exporters</span> •
-            <span>E-Commerce & D2C Brands</span> •
-            <span>B2B Startups & SMEs</span>
-          </div>
-        </div>
-
         {/* Bottom Legal Bar - Real crawlable routes with 48px tap target */}
         <div className="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-300 font-medium">
           <div>

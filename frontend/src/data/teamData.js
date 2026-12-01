@@ -112,7 +112,7 @@ export const teamMembers = [
       },
       {
         name: 'Ekon',
-        url: 'https://ekonn.questdigiflex.ai',
+        url: 'https://crm.ekonn.in/',
         category: 'Business Growth & Multi-Service SaaS',
         badge: 'Live SaaS',
         tech: ['React.js', 'Node.js', 'RESTful APIs', 'MongoDB'],

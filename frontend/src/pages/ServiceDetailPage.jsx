@@ -97,6 +97,20 @@ const technicalTeam = [
     github: 'https://github.com/Rustam-Rathore',
     linkedin: 'https://linkedin.com/in/rustam-rathore-9637162a7/',
     bio: 'Integrates artificial intelligence, predictive machine learning models, and automated reasoning pipelines into modern web applications to provide smart features, automated customer routing, and data analytics.'
+  },
+  {
+    name: 'Jaydeep Patel',
+    role: 'QA Tester & Quality Engineer',
+    specialty: 'Functional Testing, API Verification & Cross-Browser QA',
+    badge: 'QA Engineer',
+    image: '/jaydeep-patel.jpg',
+    imageClass: 'object-cover object-center',
+    slug: 'jaydeep-patel',
+    exp: '1+ Year in Quality Assurance & Testing',
+    skills: ['Manual Testing', 'API Testing', 'Postman', 'Regression Testing', 'UI/UX QA', 'Chrome DevTools', 'Jira'],
+    projectsCount: 'Production QA & Audits',
+    linkedin: 'https://linkedin.com',
+    bio: 'Tests web applications, SaaS platforms, and mobile interfaces before release to catch bugs early, verify API & form workflows, and ensure a flawless, zero-defect user experience across every device.'
   }
 ];
 
@@ -773,7 +787,7 @@ const ServiceDetailPage = () => {
                 </p>
               </div>
 
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-5xl mx-auto">
+              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 max-w-7xl mx-auto">
                 {technicalTeam.map((member, idx) => (
                   <div
                     key={idx}
@@ -1036,7 +1050,7 @@ const ServiceDetailPage = () => {
                   Featured Live SaaS Platforms & Web Applications
                 </h2>
                 <p className="text-slate-300 text-sm sm:text-base leading-relaxed">
-                  Real-world microservices, multi-tenant SaaS applications, and machine learning systems architected by our core technical team (<strong>Rohan Prajapati & Rustam Rathore</strong>). Click any platform to test the live demo.
+                  Real-world microservices, multi-tenant SaaS applications, and machine learning systems architected by our core technical team (<strong>Rohan Prajapati, Rustam Rathore & Jaydeep Patel</strong>). Click any platform to test the live demo.
                 </p>
               </div>
 

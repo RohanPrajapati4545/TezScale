@@ -98,14 +98,6 @@ export const servicesData = [
     techStack: ['Fast 1-Second Loading', 'Mobile-Friendly', 'Google SEO Ready', '1-Click WhatsApp Button', 'Free SSL & Hosting', 'GST Invoice Available'],
     liveProjects: [
       {
-        name: 'Ayurflex',
-        url: 'https://ayurflex.digiflex.ai',
-        category: 'Healthcare & Clinical Practice SaaS',
-        tech: 'React.js • Node.js • Express • MongoDB • Docker',
-        desc: 'Microservices-based SaaS practice management and clinical acceleration platform built for Ayurveda doctors with patient appointments, medical records, and billing.',
-        badge: 'Production SaaS',
-      },
-      {
         name: 'Oliveflex',
         url: 'https://oliveflex.digiflex.ai',
         category: 'Enterprise Microservices Suite',
@@ -114,16 +106,8 @@ export const servicesData = [
         badge: 'Enterprise Platform',
       },
       {
-        name: 'Assetzo',
-        url: 'https://assetzo.questdigiflex.ai',
-        category: 'Asset Management & Tracking SaaS',
-        tech: 'React.js • Express.js • REST APIs • MongoDB • Docker',
-        desc: 'Cloud asset management and equipment lifecycle tracking SaaS for enterprise inventory auditing, depreciation schedules, and maintenance logging.',
-        badge: 'Cloud SaaS',
-      },
-      {
         name: 'Ekon',
-        url: 'https://ekonn.questdigiflex.ai',
+        url: 'https://crm.ekonn.in/',
         category: 'Business Growth & Multi-Service SaaS',
         tech: 'React.js • Node.js • RESTful APIs • MongoDB',
         desc: 'Scalable digital acceleration platform built for unified service management, real-time client performance tracking, and actionable analytics.',
