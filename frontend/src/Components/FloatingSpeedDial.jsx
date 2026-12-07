@@ -43,7 +43,7 @@ const FloatingSpeedDial = ({ onOpenConsultation }) => {
   };
 
   return (
-    <div ref={menuRef} className="fixed bottom-6 right-6 z-50 flex flex-col items-end select-none">
+    <div ref={menuRef} className="fixed bottom-4 right-4 sm:bottom-6 sm:right-6 z-50 flex flex-col items-end select-none">
       
       {/* 3 Stacking Options (Clean SaaS Drone Theme) */}
       {isOpen && (

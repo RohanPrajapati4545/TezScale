@@ -170,16 +170,16 @@ const Hero = ({ onOpenConsultation }) => {
           </p>
         </div>
 
-        {/* Dual Center CTA Buttons: PERMANENTLY VISIBLE, NEVER HIDDEN - aligned naturally below the central logo */}
-        <div className="flex flex-wrap items-center justify-center gap-3 sm:gap-4 relative z-20 mt-4 sm:mt-6 md:mt-8">
+        {/* Dual Center CTA Buttons: Full-width stacked on mobile, side-by-side on desktop */}
+        <div className="w-full max-w-md sm:max-w-none mx-auto flex flex-col sm:flex-row items-stretch sm:items-center justify-center gap-3 sm:gap-4 relative z-20 mt-4 sm:mt-6 md:mt-8">
 
           {/* Primary CTA Button: Book Free 15-Min Strategy Call → */}
           <button
             onClick={onOpenConsultation}
-            className="px-6 sm:px-7 py-3.5 min-h-[48px] rounded-full bg-gradient-to-r from-sky-400 via-cyan-300 to-sky-500 hover:from-sky-300 hover:via-cyan-200 hover:to-sky-400 text-slate-950 font-sans font-semibold text-[15px] transition-all duration-300 flex items-center gap-2 cursor-pointer shadow-lg shadow-sky-500/25 hover:shadow-sky-500/40 hover:scale-[1.02]"
+            className="w-full sm:w-auto justify-center px-6 sm:px-7 py-3.5 min-h-[48px] rounded-full bg-gradient-to-r from-sky-400 via-cyan-300 to-sky-500 hover:from-sky-300 hover:via-cyan-200 hover:to-sky-400 text-slate-950 font-sans font-semibold text-[15px] transition-all duration-300 flex items-center gap-2 cursor-pointer shadow-lg shadow-sky-500/25 hover:shadow-sky-500/40 hover:scale-[1.02] active:scale-[0.99]"
           >
             <span>Book Free 15-Min Strategy Call</span>
-            <ArrowRight className="w-4 h-4 text-slate-950 stroke-[2.5]" />
+            <ArrowRight className="w-4 h-4 text-slate-950 stroke-[2.5] shrink-0" />
           </button>
 
           {/* Secondary CTA Button: Chat on WhatsApp */}
@@ -187,9 +187,9 @@ const Hero = ({ onOpenConsultation }) => {
             href="https://wa.me/919876543210?text=Hi%20TezScale%20team,%20I%20want%20to%20get%20more%20customer%20inquiries%20for%20my%20business."
             target="_blank"
             rel="noopener noreferrer"
-            className="px-6 sm:px-7 py-3.5 min-h-[48px] rounded-full bg-white/[0.08] hover:bg-white/[0.15] backdrop-blur-md border border-white/25 hover:border-white/40 text-white font-sans font-semibold text-[15px] transition-all duration-300 flex items-center gap-2 cursor-pointer shadow-sm hover:scale-[1.02]"
+            className="w-full sm:w-auto justify-center px-6 sm:px-7 py-3.5 min-h-[48px] rounded-full bg-white/[0.08] hover:bg-white/[0.15] backdrop-blur-md border border-white/25 hover:border-white/40 text-white font-sans font-semibold text-[15px] transition-all duration-300 flex items-center gap-2 cursor-pointer shadow-sm hover:scale-[1.02] active:scale-[0.99]"
           >
-            <MessageSquare className="w-4 h-4 text-emerald-400" />
+            <MessageSquare className="w-4 h-4 text-emerald-400 shrink-0" />
             <span>Chat on WhatsApp</span>
           </a>
         </div>
@@ -214,7 +214,7 @@ const Hero = ({ onOpenConsultation }) => {
 
       {/* Verified Performance Stats Indicators (Enlarged & Animated Count-Up) */}
       <div className="w-full max-w-4xl mx-auto px-4 sm:px-6 relative z-10 text-center pt-4 sm:pt-6 pb-3">
-        <div className="inline-flex flex-wrap items-center justify-center gap-4 sm:gap-8 px-6 sm:px-9 py-3 sm:py-4 rounded-full bg-white/[0.07] hover:bg-white/[0.1] backdrop-blur-md border border-white/20 shadow-2xl transition-all duration-300">
+        <div className="inline-flex flex-wrap items-center justify-center gap-3 sm:gap-8 px-5 sm:px-9 py-3 sm:py-4 rounded-2xl sm:rounded-full bg-white/[0.07] hover:bg-white/[0.1] backdrop-blur-md border border-white/20 shadow-2xl transition-all duration-300">
 
           {/* Stat 1 */}
           <div className="flex items-center gap-2 text-xs sm:text-sm md:text-base text-slate-200">

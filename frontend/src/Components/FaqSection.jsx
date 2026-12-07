@@ -140,7 +140,7 @@ const FaqSection = ({ onOpenConsultation }) => {
             </div>
             <button
               onClick={onOpenConsultation}
-              className="btn-drone-primary py-2.5 px-5"
+              className="btn-drone-primary py-3 px-6 w-full sm:w-auto justify-center min-h-[48px]"
             >
               <span>Book Strategy Call</span>
               <ArrowRight className="w-3.5 h-3.5 ml-1" />

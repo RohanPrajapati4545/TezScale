@@ -125,7 +125,7 @@ const WhyChooseUs = ({ onOpenConsultation }) => {
                 />
 
                 {/* Stationary Badge 1 */}
-                <div className="absolute top-6 -right-3 bg-white/95 backdrop-blur-md px-4 py-2.5 rounded-xl shadow-lg border border-slate-100 flex items-center gap-2.5">
+                <div className="absolute top-4 right-3 sm:top-6 sm:-right-3 bg-white/95 backdrop-blur-md px-3.5 sm:px-4 py-2 sm:py-2.5 rounded-xl shadow-lg border border-slate-100 flex items-center gap-2.5">
                   <div className="w-8 h-8 rounded-lg bg-[#e0f4ff] text-[#00A3E0] flex items-center justify-center font-bold">
                     <TrendingUp className="w-4 h-4" />
                   </div>
@@ -136,7 +136,7 @@ const WhyChooseUs = ({ onOpenConsultation }) => {
                 </div>
 
                 {/* Stationary Badge 2 */}
-                <div className="absolute bottom-6 -right-3 bg-white/95 backdrop-blur-md px-4 py-2.5 rounded-xl shadow-lg border border-slate-100 flex items-center gap-2.5">
+                <div className="absolute bottom-4 right-3 sm:bottom-6 sm:-right-3 bg-white/95 backdrop-blur-md px-3.5 sm:px-4 py-2 sm:py-2.5 rounded-xl shadow-lg border border-slate-100 flex items-center gap-2.5">
                   <div className="w-8 h-8 rounded-lg bg-emerald-50 text-emerald-600 flex items-center justify-center font-bold">
                     <Sparkles className="w-4 h-4" />
                   </div>
@@ -187,7 +187,7 @@ const WhyChooseUs = ({ onOpenConsultation }) => {
               <div className="pt-2 flex flex-wrap items-center gap-4">
                 <Link
                   to="/about"
-                  className="btn-drone-primary"
+                  className="btn-drone-primary w-full sm:w-auto justify-center min-h-[48px]"
                 >
                   <span>READ FULL STORY</span>
                   <ArrowRight className="w-4 h-4 ml-1" />

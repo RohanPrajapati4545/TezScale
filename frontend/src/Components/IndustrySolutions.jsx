@@ -150,7 +150,7 @@ const IndustrySolutions = ({ onOpenConsultation }) => {
           ease="power3.out"
           threshold={0.15}
         >
-          <div className="bg-white rounded-2xl p-8 sm:p-12 border border-slate-200/90 shadow-sm max-w-5xl mx-auto text-left transition-all duration-300">
+          <div className="bg-white rounded-2xl p-5 sm:p-10 lg:p-12 border border-slate-200/90 shadow-sm max-w-5xl mx-auto text-left transition-all duration-300">
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
               
               {/* Left Content (7 cols) */}
@@ -181,7 +181,7 @@ const IndustrySolutions = ({ onOpenConsultation }) => {
                 <div className="pt-4">
                   <button
                     onClick={onOpenConsultation}
-                    className="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl bg-[#0EA5E9] hover:bg-[#0284C7] text-white font-sans font-semibold text-[15px] leading-none transition-all shadow-md shadow-[#0EA5E9]/20 hover:shadow-lg min-h-[44px] cursor-pointer"
+                    className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl bg-[#0EA5E9] hover:bg-[#0284C7] text-white font-sans font-semibold text-[15px] leading-none transition-all shadow-md shadow-[#0EA5E9]/20 hover:shadow-lg min-h-[48px] cursor-pointer"
                   >
                     <span>Get Your Industry Plan</span>
                     <ArrowRight className="w-4 h-4 ml-1" />

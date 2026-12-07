@@ -417,25 +417,25 @@ const ServiceDetailPage = () => {
                   </p>
                 </div>
 
-                {/* Dual Pill CTA Buttons: PERMANENTLY VISIBLE */}
-                <div className="flex flex-wrap items-center gap-4 pt-3 relative z-20 mt-3 sm:mt-5">
+                {/* Dual Pill CTA Buttons: Full-width stacked on mobile, side-by-side on desktop */}
+                <div className="w-full max-w-md sm:max-w-none flex flex-col sm:flex-row items-stretch sm:items-center gap-3 sm:gap-4 pt-3 relative z-20 mt-3 sm:mt-5">
                   <a
                     href="#service-lead-form"
-                    className="px-7 py-3.5 rounded-full bg-[#00A3E0] hover:bg-[#008bc0] text-white font-bold text-xs sm:text-sm shadow-md shadow-[#00A3E0]/30 transition-all duration-300 flex items-center gap-2 cursor-pointer hover:scale-[1.02]"
+                    className="w-full sm:w-auto justify-center px-7 py-3.5 min-h-[48px] rounded-full bg-[#00A3E0] hover:bg-[#008bc0] text-white font-bold text-xs sm:text-sm shadow-md shadow-[#00A3E0]/30 transition-all duration-300 flex items-center gap-2 cursor-pointer hover:scale-[1.02]"
                   >
                     <span>REQUEST STRATEGY BRIEF</span>
-                    <ArrowRight className="w-4 h-4" />
+                    <ArrowRight className="w-4 h-4 shrink-0" />
                   </a>
 
                   <a
                     href={whatsappInquiryUrl}
                     target="_blank"
                     rel="noreferrer"
-                    className="px-7 py-3.5 rounded-full bg-white/10 hover:bg-white/20 border border-white/20 text-white font-bold text-xs sm:text-sm shadow-sm backdrop-blur-md transition-all duration-300 flex items-center gap-2 cursor-pointer hover:border-emerald-400"
+                    className="w-full sm:w-auto justify-center px-7 py-3.5 min-h-[48px] rounded-full bg-white/10 hover:bg-white/20 border border-white/20 text-white font-bold text-xs sm:text-sm shadow-sm backdrop-blur-md transition-all duration-300 flex items-center gap-2 cursor-pointer hover:border-emerald-400"
                   >
-                    <span className="w-2.5 h-2.5 rounded-full bg-emerald-400" />
+                    <span className="w-2.5 h-2.5 rounded-full bg-emerald-400 shrink-0" />
                     <span>CHAT ON WHATSAPP</span>
-                    <ArrowRight className="w-4 h-4 text-slate-300" />
+                    <ArrowRight className="w-4 h-4 text-slate-300 shrink-0" />
                   </a>
                 </div>
               </div>

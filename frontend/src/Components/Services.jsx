@@ -182,13 +182,13 @@ const Services = ({ onOpenConsultation }) => {
           threshold={0.1}
           className="mt-12 text-center"
         >
-          <a
-            href="/services"
-            className="btn-drone-secondary border border-slate-200 hover:border-[#00A3E0]"
+          <Link
+            to="/services"
+            className="btn-drone-secondary border border-slate-200 hover:border-[#00A3E0] w-full sm:w-auto justify-center min-h-[48px]"
           >
             <span>Explore All Services & Tech Deliverables</span>
             <ArrowRight className="w-4 h-4 ml-2" />
-          </a>
+          </Link>
         </AnimatedContent>
 
       </div>
