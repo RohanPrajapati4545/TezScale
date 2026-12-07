@@ -103,8 +103,7 @@ const Hero = ({ onOpenConsultation }) => {
           loop
           muted
           playsInline
-          preload="none"
-          poster="/hero-founder-visual.webp"
+          preload="metadata"
           aria-hidden="true"
           className={`w-full h-full object-cover object-center transform -translate-y-6 sm:-translate-y-8 md:-translate-y-10 lg:-translate-y-12 scale-105 sm:scale-108 transition-opacity duration-700 ease-in-out ${contentVisible ? 'opacity-70 sm:opacity-80' : 'opacity-100'
             }`}
@@ -161,7 +160,7 @@ const Hero = ({ onOpenConsultation }) => {
           <h1 className="font-heading font-bold text-[30px] sm:text-[38px] md:text-[46px] text-white tracking-tight leading-[1.15] max-w-4xl mx-auto mb-4 sm:mb-5">
             Get More Daily Customer Inquiries with a{' '}
             <span className="text-[#0EA5E9] font-bold">
-              Fast Website, Google Maps SEO & Meta Ads
+              Fast Website, Google Maps SEO &amp; Export-Import Consulting
             </span>
           </h1>
 
