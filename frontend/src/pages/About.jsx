@@ -192,8 +192,7 @@ const About = () => {
     { id: 'web-development', label: 'Website Builder & Development' },
     { id: 'digital-marketing', label: 'Digital Marketing Support (SEO)' },
     { id: 'graphic-design', label: 'Graphic Design & Brand Kits' },
-    { id: 'social-media', label: 'Social Media Strategy & Reels' },
-    { id: 'meta-ads', label: 'Meta Ads Management (FB & IG)' },
+    { id: 'export-import-setup-consulting', label: 'Export-Import Setup & Consulting' },
     { id: 'video-editing', label: 'Video Editing & Content' },
   ];
 
@@ -224,8 +223,7 @@ const About = () => {
       role.includes('growth') || role.includes('marketing') || role.includes('seo') || role.includes('logistics')
     )) return true;
     if (svcId === 'graphic-design' && (badge.includes('design') || badge.includes('brand') || role.includes('design'))) return true;
-    if (svcId === 'social-media' && (badge.includes('social') || badge.includes('reels') || role.includes('social'))) return true;
-    if (svcId === 'meta-ads' && (badge.includes('ads') || badge.includes('meta') || role.includes('ads'))) return true;
+    if (svcId === 'export-import-setup-consulting' && (badge.includes('export') || badge.includes('import') || badge.includes('logistics') || role.includes('logistics') || role.includes('exim'))) return true;
     if (svcId === 'video-editing' && (badge.includes('video') || badge.includes('editor') || role.includes('video'))) return true;
     return false;
   };
@@ -640,30 +638,8 @@ const About = () => {
                           {member.bio}
                         </p>
 
-                        {/* Social & Contact Icons Strip */}
+                        {/* Social Icons Strip: Only LinkedIn & GitHub */}
                         <div className="flex items-center gap-2 mt-4 pt-3.5 border-t border-slate-100 min-h-[44px]">
-                          {(member.whatsapp || member.social?.whatsapp) && (
-                            <a
-                              href={member.whatsapp || member.social?.whatsapp}
-                              target="_blank"
-                              rel="noopener noreferrer"
-                              aria-label="Chat on WhatsApp"
-                              className="w-8 h-8 rounded-xl bg-emerald-50 hover:bg-emerald-600 hover:text-white text-emerald-600 flex items-center justify-center transition-colors shadow-2xs"
-                              title="Chat on WhatsApp"
-                            >
-                              <MessageSquare className="w-4 h-4" />
-                            </a>
-                          )}
-                          {(member.email || member.social?.email) && (
-                            <a
-                              href={`mailto:${member.email || member.social?.email}`}
-                              aria-label="Send Email"
-                              className="w-8 h-8 rounded-xl bg-sky-50 hover:bg-sky-600 hover:text-white text-sky-600 flex items-center justify-center transition-colors shadow-2xs"
-                              title={`Email: ${member.email || member.social?.email}`}
-                            >
-                              <Mail className="w-4 h-4" />
-                            </a>
-                          )}
                           {(member.github || member.social?.github) && (
                             <a
                               href={member.github || member.social?.github}

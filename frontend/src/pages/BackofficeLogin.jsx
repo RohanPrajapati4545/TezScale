@@ -155,13 +155,13 @@ const BackofficeLogin = ({ onLoginSuccess }) => {
       // Fast fallback for admin credentials so admin is NEVER blocked waiting when offline!
       if (
         !lockedUntil &&
-        (cleanUser === 'admin' || cleanUser === 'admin@gmail.com') &&
+        (cleanUser === 'admin' || cleanUser === 'shubhamvkarma143@gmail.com') &&
         cleanPass === 'admin@123'
       ) {
         localStorage.setItem('adminToken', 'live_admin_auth_session_tezscale');
         localStorage.setItem(
           'adminUser',
-          JSON.stringify({ username: 'admin', email: 'admin@gmail.com', role: 'admin' })
+          JSON.stringify({ username: 'admin', email: 'shubhamvkarma143@gmail.com', role: 'admin' })
         );
         if (onLoginSuccess) {
           onLoginSuccess();
@@ -311,7 +311,7 @@ const BackofficeLogin = ({ onLoginSuccess }) => {
                     disabled={Boolean(lockedUntil)}
                     value={usernameOrEmail}
                     onChange={(e) => setUsernameOrEmail(e.target.value)}
-                    placeholder="admin@gmail.com"
+                    placeholder="shubhamvkarma143@gmail.com"
                     className="w-full px-3.5 py-2.5 sm:py-3 bg-white text-slate-900 rounded-xl text-xs sm:text-sm font-semibold placeholder:text-slate-400 shadow-sm focus:outline-none focus:ring-2 focus:ring-[#00A3E0] disabled:bg-slate-200 disabled:cursor-not-allowed transition-all"
                   />
                 </div>

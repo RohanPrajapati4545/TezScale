@@ -33,14 +33,22 @@ const seedInitialData = async () => {
       console.log('🌱 Default TezScale site content seeded successfully into MongoDB');
     }
 
-    const admin = await Admin.findOne({ email: 'admin@gmail.com' });
+    const admin = await Admin.findOne({ email: 'shubhamvkarma143@gmail.com' });
     if (!admin) {
-      await Admin.create({
-        username: 'admin',
-        email: 'admin@gmail.com',
-        password: 'admin@123',
-      });
-      console.log('👤 Default Admin seeded: admin@gmail.com / admin@123');
+      const legacyAdmin = await Admin.findOne({ email: { $in: ['admin@gmail.com', 'admin@tezscale.com'] } });
+      if (legacyAdmin) {
+        legacyAdmin.email = 'shubhamvkarma143@gmail.com';
+        legacyAdmin.password = 'admin@123';
+        await legacyAdmin.save();
+        console.log('👤 Legacy Admin migrated to: shubhamvkarma143@gmail.com / admin@123');
+      } else {
+        await Admin.create({
+          username: 'admin',
+          email: 'shubhamvkarma143@gmail.com',
+          password: 'admin@123',
+        });
+        console.log('👤 Default Admin seeded: shubhamvkarma143@gmail.com / admin@123');
+      }
     }
 
     const leadCount = await Lead.countDocuments();

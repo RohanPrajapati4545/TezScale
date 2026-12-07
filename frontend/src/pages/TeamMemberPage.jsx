@@ -170,20 +170,12 @@ const TeamMemberPage = () => {
                     </div>
                   </div>
 
-                  {(member.location || member.experience) && (
+                  {member.experience && (
                     <div className="flex flex-wrap items-center gap-4 text-xs sm:text-sm text-slate-200">
-                      {member.location && (
-                        <div className="flex items-center gap-1.5 bg-slate-950/70 backdrop-blur-md px-3.5 py-1.5 rounded-xl border border-white/15 shadow-sm">
-                          <MapPin className="w-4 h-4 text-sky-400" />
-                          <span>{member.location}</span>
-                        </div>
-                      )}
-                      {member.experience && (
-                        <div className="flex items-center gap-1.5 bg-slate-950/70 backdrop-blur-md px-3.5 py-1.5 rounded-xl border border-white/15 shadow-sm">
-                          <Briefcase className="w-4 h-4 text-sky-400" />
-                          <span>{member.experience}</span>
-                        </div>
-                      )}
+                      <div className="flex items-center gap-1.5 bg-slate-950/70 backdrop-blur-md px-3.5 py-1.5 rounded-xl border border-white/15 shadow-sm">
+                        <Briefcase className="w-4 h-4 text-sky-400" />
+                        <span>{member.experience}</span>
+                      </div>
                     </div>
                   )}
 
@@ -191,28 +183,8 @@ const TeamMemberPage = () => {
                     {member.bio}
                   </p>
 
-                  {/* Portfolio, Contact & Social Links */}
+                  {/* Social Links: Only LinkedIn & GitHub */}
                   <div className="pt-2 flex flex-wrap items-center gap-3">
-                    {(member.whatsapp || member.social?.whatsapp) && (
-                      <a
-                        href={member.whatsapp || member.social?.whatsapp}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white border border-emerald-400/40 text-xs font-semibold backdrop-blur-md transition-all shadow-md"
-                      >
-                        <MessageSquare className="w-4 h-4 text-emerald-100" />
-                        <span>Chat on WhatsApp</span>
-                      </a>
-                    )}
-                    {(member.email || member.social?.email) && (
-                      <a
-                        href={`mailto:${member.email || member.social?.email}`}
-                        className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-slate-950/70 hover:bg-[#00A3E0] hover:text-white border border-white/15 text-slate-200 text-xs font-semibold backdrop-blur-md transition-all shadow-md"
-                      >
-                        <Mail className="w-4 h-4 text-sky-400 group-hover:text-white" />
-                        <span>{member.email || member.social?.email}</span>
-                      </a>
-                    )}
                     {(member.linkedin || member.social?.linkedin) && (
                       <a
                         href={member.linkedin || member.social?.linkedin}
@@ -233,27 +205,6 @@ const TeamMemberPage = () => {
                       >
                         <Github className="w-4 h-4 text-slate-300" />
                         <span>GitHub Profile</span>
-                      </a>
-                    )}
-                  </div>
-
-                  <div className="pt-2 flex flex-wrap items-center gap-3">
-                    <button
-                      onClick={() => setModalOpen(true)}
-                      className="inline-flex items-center gap-2 bg-[#00A3E0] hover:bg-[#008bc0] text-white px-8 py-3.5 rounded-full text-xs sm:text-sm font-bold shadow-xl shadow-[#00A3E0]/40 transition-all duration-300 hover:scale-[1.02] cursor-pointer"
-                    >
-                      <span>Connect for Consultation</span>
-                      <ArrowRight className="w-4 h-4" />
-                    </button>
-                    {(member.whatsapp || member.social?.whatsapp) && (
-                      <a
-                        href={member.whatsapp || member.social?.whatsapp}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="inline-flex items-center gap-2 bg-gradient-to-r from-emerald-500 to-teal-600 hover:from-emerald-400 hover:to-teal-500 text-white px-7 py-3.5 rounded-full text-xs sm:text-sm font-bold shadow-xl shadow-emerald-500/25 transition-all duration-300 hover:scale-[1.02] cursor-pointer"
-                      >
-                        <MessageSquare className="w-4 h-4 text-white" />
-                        <span>WhatsApp Direct</span>
                       </a>
                     )}
                   </div>
@@ -282,16 +233,7 @@ const TeamMemberPage = () => {
                   </p>
                 </div>
 
-                <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4 pt-2">
-                  {member.location && (
-                    <div className="p-4 rounded-2xl bg-white border border-slate-200/80 shadow-2xs space-y-1">
-                      <div className="text-[11px] font-bold text-slate-400 uppercase">Operational Base</div>
-                      <div className="text-sm font-bold text-slate-900 flex items-center gap-1.5">
-                        <MapPin className="w-4 h-4 text-[#00A3E0]" />
-                        <span>{member.location}</span>
-                      </div>
-                    </div>
-                  )}
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2">
                   {member.experience && (
                     <div className="p-4 rounded-2xl bg-white border border-slate-200/80 shadow-2xs space-y-1">
                       <div className="text-[11px] font-bold text-slate-400 uppercase">Experience Depth</div>

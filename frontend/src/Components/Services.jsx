@@ -5,8 +5,7 @@ import {
   Palette,
   Megaphone,
   ShoppingCart,
-  Share2,
-  Infinity as InfinityIcon,
+  Globe,
   ArrowRight,
   Layers,
   Sparkles,
@@ -19,8 +18,7 @@ const serviceSlugMap = {
   'Graphic Design': 'graphic-design',
   'Digital Marketing Support': 'digital-marketing',
   'E-commerce Support': 'ecommerce',
-  'Social Media Services': 'social-media',
-  'Meta Ads Management': 'meta-ads',
+  'Export-Import Setup & Consulting': 'export-import-setup-consulting',
 };
 
 const defaultSlugs = [
@@ -28,8 +26,7 @@ const defaultSlugs = [
   'graphic-design',
   'digital-marketing',
   'ecommerce',
-  'social-media',
-  'meta-ads',
+  'export-import-setup-consulting',
 ];
 
 const getServiceIcon = (iconName) => {
@@ -43,10 +40,8 @@ const getServiceIcon = (iconName) => {
       return <Megaphone className="w-5 h-5" />;
     case 'ShoppingCart':
       return <ShoppingCart className="w-5 h-5" />;
-    case 'Share2':
-      return <Share2 className="w-5 h-5" />;
-    case 'Infinity':
-      return <InfinityIcon className="w-5 h-5" />;
+    case 'Globe':
+      return <Globe className="w-5 h-5" />;
     default:
       return <Layers className="w-5 h-5" />;
   }
@@ -57,7 +52,6 @@ const defaultCardColors = [
   'bg-purple-600 text-white shadow-purple-500/25',
   'bg-emerald-500 text-white shadow-emerald-500/25',
   'bg-amber-500 text-white shadow-amber-500/25',
-  'bg-indigo-600 text-white shadow-indigo-500/25',
   'bg-cyan-600 text-white shadow-cyan-500/25',
 ];
 
@@ -95,19 +89,11 @@ const defaultHomepageServices = [
     badgeBg: 'bg-amber-500 text-white shadow-amber-500/25'
   },
   {
-    title: 'Social Media Management',
-    desc: 'Consistent Instagram, Facebook, and LinkedIn posts and reels that build local brand trust and engage your customers.',
-    actionText: 'View Social Plans',
-    slug: 'social-media',
-    icon: 'Share2',
-    badgeBg: 'bg-indigo-600 text-white shadow-indigo-500/25'
-  },
-  {
-    title: 'Facebook & Instagram (Meta) Ads',
-    desc: 'Targeted ad campaigns that send ready-to-buy customer leads straight to your WhatsApp—with clear daily ROI tracking.',
-    actionText: 'Start Lead Ads',
-    slug: 'meta-ads',
-    icon: 'Infinity',
+    title: 'Export-Import Setup, Buyer Research & Customs Consulting',
+    desc: 'Complete B2B export-import consulting for Indian manufacturers, traders, and startups—from DGFT IEC registration and verified buyer sourcing to EXIM documentation and customs clearance.',
+    actionText: 'View Details & Pricing',
+    slug: 'export-import-setup-consulting',
+    icon: 'Globe',
     badgeBg: 'bg-cyan-600 text-white shadow-cyan-500/25'
   }
 ];

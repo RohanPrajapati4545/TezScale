@@ -9,6 +9,8 @@ export default defineConfig({
   },
   build: {
     target: 'esnext',
+    minify: 'esbuild',
+    sourcemap: false,
     cssCodeSplit: true,
     assetsInlineLimit: 4096, // 4kb inline for fast icons/small svgs
     rollupOptions: {
@@ -16,6 +18,7 @@ export default defineConfig({
         manualChunks: {
           'react-vendor': ['react', 'react-dom', 'react-router-dom'],
           'lucide-icons': ['lucide-react'],
+          'gsap-vendor': ['gsap'],
         },
       },
     },

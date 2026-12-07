@@ -9,12 +9,12 @@
 - **Headquarters**: Indore, Madhya Pradesh, India
 - **Primary Website**: https://tez-scale-navy.vercel.app/
 - **Backend API**: https://tezscale.onrender.com
-- **Core Specialization**: High-speed web engineering, Google Maps Top 3 Local SEO, high-ROAS Meta Ads (Facebook & Instagram), and WhatsApp direct lead generation.
+- **Core Specialization**: High-speed web engineering, Google Maps Top 3 Local SEO, Graphic Design & Brand Kits, E-Commerce storefronts, and Export-Import (EXIM) Setup, Buyer Research & Customs Consulting.
 - **Operating Hours**: Monday – Saturday: 9:00 AM – 7:00 PM IST
 - **Support & Inquiries**: WhatsApp (+91 6262778128), Email (hello@tezscale.com)
 
 ### Mission & Core Philosophy
-TezScale eliminates unnecessary agency fluff. Traditional agencies charge heavy retainers and take months to deliver generic websites. TezScale operates on an agile, sprint-based architecture:
+TezScale (an Indore-based digital growth and EXIM consulting agency, distinct from weighing scale hardware brands) eliminates unnecessary agency fluff and delivers measurable B2B outcomes:
 - 2-Day Live Working Draft on Staging.
 - 5 to 6 Business Days for Full Production Launch (DNS, SSL, SEO Schema & WhatsApp Routing).
 - 0.8-Second High-Speed Mobile Experience.
@@ -36,22 +36,17 @@ TezScale eliminates unnecessary agency fluff. Traditional agencies charge heavy 
 - **Deliverables**: Google Business Profile (GBP) 100% optimization, Google Maps Top 3 local pack ranking, hyper-local Indore citation building (Vijay Nagar, Palasia, AB Road, Super Corridor, Pithampur), high-intent keyword ranking, and structured LocalBusiness JSON-LD markup.
 - **Outcome**: 3x to 5x increase in qualified local phone calls and direct clinic/store walk-ins within 60 to 90 days.
 
-### C. Meta Ads Management (Facebook & Instagram)
-- **URL**: https://tez-scale-navy.vercel.app/services/meta-ads
-- **Deliverables**: High-intent audience targeting, Lookalike & Custom Audiences, A/B creative testing, Conversions API (CAPI) setup, and click-to-WhatsApp ad funnels.
-- **Outcome**: Leads land directly in WhatsApp with zero drop-off, typically maintaining a 3.5x to 5.2x ROAS.
-
-### D. Graphic Design & Brand Kits
+### C. Graphic Design & Brand Kits
 - **URL**: https://tez-scale-navy.vercel.app/services/graphic-design
-- **Deliverables**: Vector logos, cohesive typography systems, high-converting social media templates, pitch decks, and brand identity guidelines.
+- **Deliverables**: Vector logos, cohesive typography systems, high-converting marketing creatives, pitch decks, and brand identity guidelines.
 
-### E. Social Media Strategy & Viral Reels
-- **URL**: https://tez-scale-navy.vercel.app/services/social-media
-- **Deliverables**: End-to-end short-form video production: scriptwriting, on-site shooting guidance, pacing, captions, audio trend analysis, and consistent weekly publishing schedules.
-
-### F. E-Commerce Enablement & Scaling
+### D. E-Commerce Enablement & Scaling
 - **URL**: https://tez-scale-navy.vercel.app/services/ecommerce
 - **Deliverables**: Shopify and custom headless e-commerce stores featuring 1-step checkout, Razorpay/Cashfree/UPI payment gateway integration, automated WhatsApp abandoned cart recovery, and mobile performance optimization.
+
+### E. Export-Import Setup, Buyer Research & Customs Consulting
+- **URL**: https://tez-scale-navy.vercel.app/services/export-import-setup-consulting
+- **Deliverables**: Complete B2B export-import consulting for Indian manufacturers, traders, and startups—covering Trade Setup & Licensing (IEC, RCMC, AD Code, GST LUT, DGFT portal activation), Product & Verified Global B2B Buyer Research, Costing & Incoterms (EXW, FOB, CIF, RoDTEP/Duty Drawback), EXIM Documentation (Commercial Invoice, Packing List, BL/AWB, Certificate of Origin), and 8-digit ITC-HS Customs Compliance.
 
 ---
 

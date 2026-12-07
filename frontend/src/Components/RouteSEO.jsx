@@ -3,9 +3,9 @@ import { useLocation } from 'react-router-dom';
 
 const ROUTE_METADATA = {
   '/': {
-    title: 'TezScale — Digital Marketing & Web Development Agency in Indore',
-    description: 'TezScale is Indore\'s top-rated digital marketing & website development company. 2-day live draft, 5-6 day launch, Google Maps Top 3 local SEO, viral reels & Meta Ads funnels.',
-    keywords: 'TezScale digital marketing agency, TezScale Indore, digital marketing agency in Indore, best digital marketing company in Indore, performance marketing agency in Indore, B2B lead generation agency in Indore, website development company in Indore, fast website design agency in Indore, 2 day website development service India, high speed website developer in Indore, mobile first web design company in India, SEO agency in Indore, best SEO company in Indore, local SEO services in Indore, Google Maps Top 3 ranking agency Indore, Google Business Profile optimization service Indore, Meta ads agency in Indore, Facebook and Instagram ads agency in Indore, click to WhatsApp ads agency India, WhatsApp lead generation funnel agency India, ecommerce website development company in Indore, Shopify store development agency in Indore, social media marketing agency in Indore, graphic design and branding agency in Indore, logo and brand kit designer in Indore, Vijay Nagar Indore, Palasia Indore, Super Corridor Indore',
+    title: 'TezScale — Web Development, Local SEO & Export-Import Consulting in Indore',
+    description: 'TezScale (Indore, India) is a digital growth & B2B consulting agency specializing in fast 2-day websites, Local SEO, E-Commerce, Graphic Design, and Export-Import (EXIM) setup & customs consulting.',
+    keywords: 'TezScale, TezScale Indore, Shubham Karma, website development company in Indore, 2 day website development service India, local SEO services in Indore, Google Maps Top 3 ranking agency Indore, ecommerce website development Indore, graphic design and branding agency Indore, export import setup India, IEC registration, verified global buyer research, customs compliance India',
   },
   '/about': {
     title: 'About TezScale — Top Digital Marketing & Tech Agency in Indore',
@@ -47,20 +47,15 @@ const ROUTE_METADATA = {
     description: 'Dominate Google Maps Top 3 rankings in Indore. Local SEO, Google Business Profile optimization, transactional keyword ranking & organic lead generation.',
     keywords: 'SEO agency in Indore, best SEO company in Indore, local SEO services in Indore, Google Maps Top 3 ranking agency Indore, Google Business Profile optimization service Indore, Google Maps SEO expert in Indore, local business listing optimization Indore, local SEO monthly packages in India, best SEO agency in Madhya Pradesh, SEO company in Vijay Nagar Indore, Google My Business ranking cost in Indore, TezScale',
   },
-  '/services/meta-ads': {
-    title: 'Meta Ads & WhatsApp Lead Generation Agency Indore — TezScale',
-    description: 'High-ROAS Meta advertising agency in Indore. Facebook, Instagram & Click-to-WhatsApp lead funnels engineered for qualified B2B & local leads with measurable ROI.',
-    keywords: 'Meta ads agency in Indore, Facebook and Instagram ads agency in Indore, click to WhatsApp ads agency India, WhatsApp lead generation funnel agency India, Instagram ads agency in Vijay Nagar Indore, Meta ads specialist in Indore, Meta ads management charges in India, Facebook lead generation package for small business India, performance marketing agency in Indore, TezScale',
-  },
   '/services/ecommerce': {
     title: 'E-Commerce Website Development & Scaling in Indore — TezScale',
-    description: 'E-commerce website development & Shopify store scaling in Indore. 1-step checkout, UPI payment gateways, automated WhatsApp abandoned cart recovery & Meta Ads.',
+    description: 'E-commerce website development & Shopify store scaling in Indore. 1-step checkout, UPI payment gateways, automated WhatsApp abandoned cart recovery & online store setup.',
     keywords: 'ecommerce website development company in Indore, Shopify store development agency in Indore, ecommerce website development cost in India, Shopify store setup charges in India, ecommerce marketing agency for D2C brands India, fast 1-step checkout ecommerce website India, UPI payment gateway integration website developer India, abandoned cart WhatsApp recovery setup India, TezScale',
   },
-  '/services/social-media': {
-    title: 'Social Media & Reels Marketing Agency in Indore — TezScale',
-    description: 'Viral Instagram reels production & social media marketing agency in Indore. High-converting short-form video shooting, editing, content strategy & community growth.',
-    keywords: 'social media marketing agency in Indore, Instagram reel ads for retail and D2C brands Indore, viral reels making Indore, Instagram growth agency in Vijay Nagar Indore, short video editing agency Indore, B2B marketing agency Indore, TezScale',
+  '/services/export-import-setup-consulting': {
+    title: 'Export-Import Consultant in Indore & India | TezScale EXIM Setup',
+    description: 'Start or scale your global trade business with TezScale. End-to-end export-import setup, IEC registration, verified buyer research, EXIM documentation & customs compliance.',
+    keywords: 'export import consultant in Indore, export import setup India, IEC registration, RCMC, AD Code, GST LUT, verified global B2B buyer research, FOB CIF costing, EXIM documentation, HSN classification, customs compliance India, TezScale',
   },
   '/services/graphic-design': {
     title: 'Logo, Brand Kit & Ad Creative Design in Indore — TezScale',

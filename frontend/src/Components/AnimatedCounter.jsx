@@ -24,6 +24,7 @@ const AnimatedCounter = ({ value = '0', duration = 1400, className = '' }) => {
   useEffect(() => {
     const node = domRef.current;
     if (!node) return;
+    animatedRef.current = false;
 
     const str = String(value).trim();
     const match = str.match(/^([^\d.]*)(\d+(?:\.\d+)?)(.*)$/);

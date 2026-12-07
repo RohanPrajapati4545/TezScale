@@ -698,8 +698,7 @@ const Admin = ({ onLogout }) => {
         'web-development': 'Website Builder & Development',
         'digital-marketing': 'Digital Marketing Support (SEO)',
         'graphic-design': 'Graphic Design & Brand Kits',
-        'social-media': 'Social Media Strategy & Reels',
-        'meta-ads': 'Meta Ads Management (FB & IG)',
+        'export-import-setup-consulting': 'Export-Import Setup & Consulting',
         'video-editing': 'Video Editing & Content',
       };
       const service = memberModal.data.service || 'web-development';
@@ -857,7 +856,7 @@ const Admin = ({ onLogout }) => {
       group: 'OVERVIEW',
       items: [
         { id: 'dashboard', label: 'Dashboard', icon: LayoutDashboard },
-        { id: 'leads', label: 'Landing Enquiries', icon: Users, badge: leads.length },
+        { id: 'leads', label: 'Landing Enquiries', icon: Users, badge: leads.filter((l) => l.status === 'New').length || null },
         { id: 'analytics', label: 'Analytics & Funnels', icon: BarChart3 },
       ],
     },
@@ -945,7 +944,7 @@ const Admin = ({ onLogout }) => {
                 </label>
                 <input
                   type="text"
-                  placeholder="e.g. Dr. Priya Sharma"
+                  placeholder="e.g. Shubham Karma"
                   value={reviewModal.data.name}
                   onChange={(e) =>
                     setReviewModal({
@@ -1238,8 +1237,7 @@ const Admin = ({ onLogout }) => {
                       'web-development': 'Website Builder & Development',
                       'digital-marketing': 'Digital Marketing Support (SEO)',
                       'graphic-design': 'Graphic Design & Brand Kits',
-                      'social-media': 'Social Media Strategy & Reels',
-                      'meta-ads': 'Meta Ads Management (FB & IG)',
+                      'export-import-setup-consulting': 'Export-Import Setup & Consulting',
                       'video-editing': 'Video Editing & Content',
                     };
                     setMemberModal({
@@ -1256,8 +1254,7 @@ const Admin = ({ onLogout }) => {
                   <option value="web-development">Website Builder & Development</option>
                   <option value="digital-marketing">Digital Marketing Support (SEO) / B2B Growth</option>
                   <option value="graphic-design">Graphic Design & Brand Kits</option>
-                  <option value="social-media">Social Media Strategy & Reels</option>
-                  <option value="meta-ads">Meta Ads Management (FB & IG)</option>
+                  <option value="export-import-setup-consulting">Export-Import Setup & Consulting</option>
                   <option value="video-editing">Video Editing & Production</option>
                 </select>
               </div>
@@ -1583,12 +1580,12 @@ const Admin = ({ onLogout }) => {
               }`}
           >
             <div className="w-9 h-9 rounded-full bg-gradient-to-tr from-slate-800 to-slate-900 text-white font-black text-xs flex items-center justify-center shrink-0 shadow-2xs border border-white">
-              RP
+              SK
             </div>
             {!sidebarCollapsed && (
               <div className="flex-1 min-w-0 text-left">
                 <div className="text-xs font-bold text-slate-900 truncate">
-                  Rohan Prajapati (Admin)
+                  Shubham Karma (Admin)
                 </div>
                 <div className="text-[10px] font-semibold text-slate-400 truncate">
                   Super Administrator
@@ -1624,7 +1621,7 @@ const Admin = ({ onLogout }) => {
             {/* Greeting on Top-Left */}
             <div className="hidden sm:block text-left">
               <span className="text-xs text-slate-500 font-semibold">Welcome back,</span>{' '}
-              <span className="text-xs font-extrabold text-slate-900">Rohan</span>
+              <span className="text-xs font-extrabold text-slate-900">Shubham</span>
             </div>
 
             {/* Quick Search Command Bar */}
@@ -1649,13 +1646,14 @@ const Admin = ({ onLogout }) => {
             <div className="relative">
               <button
                 onClick={() => setNotificationsOpen(!notificationsOpen)}
-                className={`relative p-2 rounded-xl transition-colors cursor-pointer ${notificationsOpen ? 'bg-slate-100 text-[#00A3E0]' : 'text-slate-500 hover:bg-slate-100'
+                className={`relative p-2.5 rounded-xl transition-colors cursor-pointer ${notificationsOpen ? 'bg-slate-100 text-[#00A3E0]' : 'text-slate-600 hover:bg-slate-100'
                   }`}
                 title="Notifications"
+                aria-label="Notifications"
               >
-                <Bell className="w-4 h-4" />
+                <Bell className="w-5 h-5" />
                 {leads.filter((l) => l.status === 'New').length > 0 && (
-                  <span className="absolute top-1.5 right-1.5 w-4 h-4 rounded-full bg-rose-500 text-white text-[9px] font-bold flex items-center justify-center animate-pulse">
+                  <span className="absolute -top-1 -right-1 min-w-[18px] h-[18px] px-1 rounded-full bg-rose-500 text-white text-[10px] font-bold flex items-center justify-center border-2 border-white shadow-sm">
                     {leads.filter((l) => l.status === 'New').length}
                   </span>
                 )}
@@ -1743,13 +1741,13 @@ const Admin = ({ onLogout }) => {
               <ExternalLink className="w-3 h-3 text-slate-400" />
             </Link>
 
-            {/* User Profile on Top Right (Matching reference layout) */}
+            {/* User Profile on Top Right */}
             <div className="flex items-center gap-2 pl-2 border-l border-slate-200">
               <div className="w-8 h-8 rounded-full bg-slate-900 text-white text-xs font-black flex items-center justify-center shadow-2xs">
-                RP
+                SK
               </div>
               <div className="hidden lg:flex flex-col text-left">
-                <span className="text-xs font-bold text-slate-800 leading-tight">Rohan Prajapati</span>
+                <span className="text-xs font-bold text-slate-800 leading-tight">Shubham Karma</span>
                 <span className="text-[10px] text-slate-400 font-medium">Administrator</span>
               </div>
             </div>
@@ -1798,8 +1796,8 @@ const Admin = ({ onLogout }) => {
                   </div>
                 </div>
 
-                {/* Minimalist Top Metric Counters (3 Key Dynamic Live Metrics) */}
-                <div className="grid grid-cols-1 sm:grid-cols-3 gap-6 pt-2 pb-4 border-b border-slate-200/80">
+                {/* Real-Time Dynamic DB Metric Counters */}
+                <div className="grid grid-cols-2 sm:grid-cols-4 gap-6 pt-2 pb-4 border-b border-slate-200/80">
                   <div className="space-y-1">
                     <div className="text-xs font-bold text-slate-400">Total Inquiries</div>
                     <div className="text-2xl sm:text-3xl font-black text-slate-900">
@@ -1809,203 +1807,99 @@ const Admin = ({ onLogout }) => {
 
                   <div className="space-y-1">
                     <div className="text-xs font-bold text-slate-400">New Leads</div>
-                    <div className="text-2xl sm:text-3xl font-black text-slate-900">
+                    <div className="text-2xl sm:text-3xl font-black text-[#00A3E0]">
                       {leads.filter((l) => l.status === 'New').length}
                     </div>
                   </div>
 
                   <div className="space-y-1">
-                    <div className="text-xs font-bold text-slate-400">
-                      {timeRange === '7d' ? 'Weekly Visitors' : timeRange === '30d' ? 'Monthly Visitors' : 'Total Visitors'}
+                    <div className="text-xs font-bold text-slate-400">Converted Clients</div>
+                    <div className="text-2xl sm:text-3xl font-black text-emerald-600">
+                      {leads.filter((l) => l.status === 'Converted').length}
                     </div>
+                  </div>
+
+                  <div className="space-y-1">
+                    <div className="text-xs font-bold text-slate-400">Team & Testimonials</div>
                     <div className="text-2xl sm:text-3xl font-black text-slate-900">
-                      {(timeRange === '7d' ? 2456 : timeRange === '30d' ? 10070 : 45436).toLocaleString()}
+                      {(formData?.team?.length || 0)} / {(formData?.testimonials?.length || 0)}
                     </div>
                   </div>
                 </div>
 
-                {/* Chart Section (Wave Area Chart on Left + Donut Chart on Right) */}
-                <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-                  {/* Left: Wave Area Chart */}
-                  <div className="lg:col-span-8 bg-white rounded-3xl p-6 sm:p-7 border border-slate-200/90 shadow-2xs space-y-6">
-                    <div className="flex items-center justify-between border-b border-slate-100 pb-4">
-                      {/* Sub-tabs: Impressions / Clicks / Leads */}
-                      <div className="flex items-center gap-6 text-xs font-extrabold">
-                        <button
-                          onClick={() => setChartMetric('impressions')}
-                          className={`pb-1 transition-all cursor-pointer ${chartMetric === 'impressions'
-                            ? 'text-slate-900 border-b-2 border-slate-900 font-black'
-                            : 'text-slate-400 hover:text-slate-600'
-                            }`}
-                        >
-                          Impressions
-                        </button>
-                        <button
-                          onClick={() => setChartMetric('clicks')}
-                          className={`pb-1 transition-all cursor-pointer ${chartMetric === 'clicks'
-                            ? 'text-slate-900 border-b-2 border-slate-900 font-black'
-                            : 'text-slate-400 hover:text-slate-600'
-                            }`}
-                        >
-                          Clicks
-                        </button>
-                        <button
-                          onClick={() => setChartMetric('leads')}
-                          className={`pb-1 transition-all cursor-pointer ${chartMetric === 'leads'
-                            ? 'text-[#00A3E0] border-b-2 border-[#00A3E0] font-black'
-                            : 'text-slate-400 hover:text-slate-600'
-                            }`}
-                        >
-                          Inquiries (Leads)
-                        </button>
-                      </div>
-
-                      <div className="text-xs font-semibold text-slate-400 flex items-center gap-1">
-                        <span>From Last 7 Days</span>
-                        <ChevronDown className="w-3.5 h-3.5" />
-                      </div>
-                    </div>
-
-                    {/* SVG Smooth Wave Area Chart (Exact replica of Marketeam graphic) */}
-                    <div className="relative h-64 sm:h-72 w-full">
-                      {/* Tooltip Pin badge (300) */}
-                      <div className="absolute top-[28%] left-[53%] -translate-x-1/2 -translate-y-full z-10 flex flex-col items-center">
-                        <span className="bg-slate-900 text-white text-[11px] font-black px-2.5 py-1 rounded-md shadow-md">
-                          300
-                        </span>
-                        <div className="w-2 h-2 bg-slate-900 rotate-45 -mt-1" />
-                      </div>
-
-                      <svg viewBox="0 0 700 280" className="w-full h-full overflow-visible" preserveAspectRatio="none">
-                        <defs>
-                          <linearGradient id="waveGradient" x1="0" y1="0" x2="0" y2="1">
-                            <stop offset="0%" stopColor="#00A3E0" stopOpacity="0.28" />
-                            <stop offset="100%" stopColor="#00A3E0" stopOpacity="0.0" />
-                          </linearGradient>
-                        </defs>
-
-                        {/* Horizontal Grid lines */}
-                        <line x1="40" y1="20" x2="690" y2="20" stroke="#f1f5f9" strokeWidth="1" />
-                        <line x1="40" y1="70" x2="690" y2="70" stroke="#f1f5f9" strokeWidth="1" />
-                        <line x1="40" y1="120" x2="690" y2="120" stroke="#f1f5f9" strokeWidth="1" />
-                        <line x1="40" y1="170" x2="690" y2="170" stroke="#f1f5f9" strokeWidth="1" />
-                        <line x1="40" y1="220" x2="690" y2="220" stroke="#f1f5f9" strokeWidth="1" />
-
-                        {/* Y-Axis values */}
-                        <text x="15" y="24" fill="#94a3b8" fontSize="11" fontWeight="600">500</text>
-                        <text x="15" y="74" fill="#94a3b8" fontSize="11" fontWeight="600">400</text>
-                        <text x="15" y="124" fill="#94a3b8" fontSize="11" fontWeight="600">300</text>
-                        <text x="15" y="174" fill="#94a3b8" fontSize="11" fontWeight="600">200</text>
-                        <text x="15" y="224" fill="#94a3b8" fontSize="11" fontWeight="600">100</text>
-                        <text x="25" y="260" fill="#94a3b8" fontSize="11" fontWeight="600">0</text>
-
-                        {/* Gradient Area Fill */}
-                        <path
-                          d="M 50 240 Q 150 230, 240 180 T 370 100 T 450 170 T 570 140 T 680 130 L 680 250 L 50 250 Z"
-                          fill="url(#waveGradient)"
-                        />
-
-                        {/* Wave Line */}
-                        <path
-                          d="M 50 240 Q 150 230, 240 180 T 370 100 T 450 170 T 570 140 T 680 130"
-                          fill="none"
-                          stroke="#00A3E0"
-                          strokeWidth="3"
-                          strokeLinecap="round"
-                        />
-
-                        {/* Active vertical marker & dot */}
-                        <line x1="371" y1="100" x2="371" y2="250" stroke="#00A3E0" strokeWidth="8" strokeOpacity="0.25" strokeLinecap="round" />
-                        <circle cx="371" cy="100" r="5" fill="#00A3E0" stroke="#ffffff" strokeWidth="2.5" />
-                      </svg>
-                    </div>
+                {/* Quick Navigation Cards to Admin Dashboard Sections */}
+                <div className="space-y-3">
+                  <div className="flex items-center justify-between">
+                    <h2 className="text-sm font-extrabold text-slate-700 uppercase tracking-wider">
+                      Quick Admin Navigation
+                    </h2>
+                    <span className="text-xs text-slate-400 font-medium">
+                      Jump directly to any management page
+                    </span>
                   </div>
-
-                  {/* Right: Sleek Donut Chart */}
-                  <div className="lg:col-span-4 bg-white rounded-3xl p-6 sm:p-7 border border-slate-200/90 shadow-2xs space-y-6 flex flex-col justify-between">
-                    <div className="flex items-center justify-between border-b border-slate-100 pb-3">
-                      <span className="text-xs font-bold text-slate-700 uppercase tracking-wider">
-                        Traffic & Channel Split
-                      </span>
-                      <span className="text-xs text-[#00A3E0] font-bold">100%</span>
-                    </div>
-
-                    {/* Circular SVG Donut */}
-                    <div className="relative flex items-center justify-center py-2">
-                      <svg viewBox="0 0 200 200" className="w-48 h-48">
-                        {/* Segment 1: 50% Meta Ads (#00A3E0) */}
-                        <circle
-                          cx="100"
-                          cy="100"
-                          r="70"
-                          fill="none"
-                          stroke="#00A3E0"
-                          strokeWidth="24"
-                          strokeDasharray="220 220"
-                          strokeDashoffset="0"
-                          strokeLinecap="round"
-                        />
-                        {/* Segment 2: 26% Google SEO (#38bdf8) */}
-                        <circle
-                          cx="100"
-                          cy="100"
-                          r="70"
-                          fill="none"
-                          stroke="#38bdf8"
-                          strokeWidth="24"
-                          strokeDasharray="114 326"
-                          strokeDashoffset="-225"
-                        />
-                        {/* Segment 3: 14% Direct (#6366f1) */}
-                        <circle
-                          cx="100"
-                          cy="100"
-                          r="70"
-                          fill="none"
-                          stroke="#818cf8"
-                          strokeWidth="24"
-                          strokeDasharray="61 379"
-                          strokeDashoffset="-342"
-                        />
-                        {/* Segment 4: 10% WhatsApp (#10b981) */}
-                        <circle
-                          cx="100"
-                          cy="100"
-                          r="70"
-                          fill="none"
-                          stroke="#a7f3d0"
-                          strokeWidth="24"
-                          strokeDasharray="44 396"
-                          strokeDashoffset="-405"
-                        />
-                        <text x="100" y="96" textAnchor="middle" fill="#0f172a" fontSize="22" fontWeight="900">
-                          50%
-                        </text>
-                        <text x="100" y="114" textAnchor="middle" fill="#64748b" fontSize="10" fontWeight="700">
-                          Meta Ads ROAS
-                        </text>
-                      </svg>
-                    </div>
-
-                    {/* Legend */}
-                    <div className="grid grid-cols-2 gap-2.5 pt-3 border-t border-slate-100 text-[11px] font-bold text-slate-600">
-                      <div className="flex items-center gap-2">
-                        <span className="w-2.5 h-2.5 rounded-full bg-[#00A3E0]" />
-                        <span>Meta Ads (50%)</span>
-                      </div>
-                      <div className="flex items-center gap-2">
-                        <span className="w-2.5 h-2.5 rounded-full bg-[#38bdf8]" />
-                        <span>Google SEO (26%)</span>
-                      </div>
-                      <div className="flex items-center gap-2">
-                        <span className="w-2.5 h-2.5 rounded-full bg-[#818cf8]" />
-                        <span>Direct Web (14%)</span>
-                      </div>
-                      <div className="flex items-center gap-2">
-                        <span className="w-2.5 h-2.5 rounded-full bg-[#a7f3d0]" />
-                        <span>WhatsApp (10%)</span>
-                      </div>
-                    </div>
+                  <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
+                    {[
+                      {
+                        id: 'leads',
+                        title: 'Landing Enquiries',
+                        desc: `${leads.length} total • ${leads.filter((l) => l.status === 'New').length} new`,
+                        icon: Users,
+                        color: 'bg-sky-50 text-[#00A3E0] border-sky-200/80',
+                      },
+                      {
+                        id: 'hero',
+                        title: 'Hero & Stats',
+                        desc: 'Edit headline, metrics & media',
+                        icon: Sparkles,
+                        color: 'bg-indigo-50 text-indigo-600 border-indigo-200/80',
+                      },
+                      {
+                        id: 'testimonials',
+                        title: 'Testimonials',
+                        desc: `${formData?.testimonials?.length || 0} client reviews`,
+                        icon: MessageSquare,
+                        color: 'bg-emerald-50 text-emerald-600 border-emerald-200/80',
+                      },
+                      {
+                        id: 'team',
+                        title: 'Team Members',
+                        desc: `${formData?.team?.length || 0} team profiles`,
+                        icon: Users,
+                        color: 'bg-amber-50 text-amber-600 border-amber-200/80',
+                      },
+                      {
+                        id: 'analytics',
+                        title: 'Inquiry Funnels',
+                        desc: 'Pipeline & status breakdown',
+                        icon: BarChart3,
+                        color: 'bg-slate-100 text-slate-700 border-slate-200',
+                      },
+                    ].map((navCard) => {
+                      const NavIcon = navCard.icon;
+                      return (
+                        <button
+                          key={navCard.id}
+                          type="button"
+                          onClick={() => setActiveTab(navCard.id)}
+                          className="p-5 bg-white rounded-2xl border border-slate-200/90 hover:border-[#00A3E0]/60 hover:shadow-md transition-all text-left flex flex-col justify-between gap-3 group cursor-pointer"
+                        >
+                          <div className="flex items-center justify-between">
+                            <div className={`w-10 h-10 rounded-xl border flex items-center justify-center ${navCard.color}`}>
+                              <NavIcon className="w-5 h-5" />
+                            </div>
+                            <ArrowUpRight className="w-4 h-4 text-slate-400 group-hover:text-[#00A3E0] transition-colors" />
+                          </div>
+                          <div>
+                            <div className="text-sm font-extrabold text-slate-900 group-hover:text-[#00A3E0] transition-colors">
+                              {navCard.title}
+                            </div>
+                            <div className="text-[11px] text-slate-500 font-medium mt-0.5">
+                              {navCard.desc}
+                            </div>
+                          </div>
+                        </button>
+                      );
+                    })}
                   </div>
                 </div>
 
@@ -2668,13 +2562,13 @@ const Admin = ({ onLogout }) => {
                     <Sparkles className="w-4 h-4 text-[#00A3E0]" />
                     <span>3 Floating Live Stats (Hero Pill)</span>
                   </h4>
-                  <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+                  <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                     <div className="p-4 bg-slate-50 rounded-2xl border border-slate-200 space-y-2">
                       <span className="text-[11px] font-bold text-[#00A3E0] uppercase">Stat 1 (Blue Dot)</span>
                       <input
                         type="text"
-                        value={formData?.hero?.stat1Value || ''}
-                        placeholder="5K+"
+                        value={formData?.hero?.stat1Value ?? '0'}
+                        placeholder="0"
                         onChange={(e) =>
                           setFormData({
                             ...formData,
@@ -2701,8 +2595,8 @@ const Admin = ({ onLogout }) => {
                       <span className="text-[11px] font-bold text-emerald-600 uppercase">Stat 2 (Green Dot)</span>
                       <input
                         type="text"
-                        value={formData?.hero?.stat2Value || ''}
-                        placeholder="300%+"
+                        value={formData?.hero?.stat2Value ?? '0%'}
+                        placeholder="0%"
                         onChange={(e) =>
                           setFormData({
                             ...formData,
@@ -2719,34 +2613,6 @@ const Admin = ({ onLogout }) => {
                           setFormData({
                             ...formData,
                             hero: { ...formData.hero, stat2Label: e.target.value },
-                          })
-                        }
-                        className="w-full p-2 bg-white border border-slate-200 rounded-lg text-xs"
-                      />
-                    </div>
-
-                    <div className="p-4 bg-slate-50 rounded-2xl border border-slate-200 space-y-2">
-                      <span className="text-[11px] font-bold text-amber-600 uppercase">Stat 3 (Gold Dot)</span>
-                      <input
-                        type="text"
-                        value={formData?.hero?.stat3Value || ''}
-                        placeholder="4.9/5"
-                        onChange={(e) =>
-                          setFormData({
-                            ...formData,
-                            hero: { ...formData.hero, stat3Value: e.target.value },
-                          })
-                        }
-                        className="w-full p-2 bg-white border border-slate-200 rounded-lg text-base font-bold"
-                      />
-                      <input
-                        type="text"
-                        value={formData?.hero?.stat3Label || ''}
-                        placeholder="Client Rating"
-                        onChange={(e) =>
-                          setFormData({
-                            ...formData,
-                            hero: { ...formData.hero, stat3Label: e.target.value },
                           })
                         }
                         className="w-full p-2 bg-white border border-slate-200 rounded-lg text-xs"

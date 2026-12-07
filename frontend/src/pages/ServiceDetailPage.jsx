@@ -21,8 +21,7 @@ import {
   Palette,
   Megaphone,
   ShoppingCart,
-  Share2,
-  Infinity as InfinityIcon,
+  Globe,
   Loader2,
   Lock,
   ExternalLink,
@@ -49,10 +48,8 @@ const renderIcon = (name, className = "w-5 h-5") => {
       return <Megaphone className={className} />;
     case 'ShoppingCart':
       return <ShoppingCart className={className} />;
-    case 'Share2':
-      return <Share2 className={className} />;
-    case 'Infinity':
-      return <InfinityIcon className={className} />;
+    case 'Globe':
+      return <Globe className={className} />;
     case 'Stethoscope':
       return <Stethoscope className={className} />;
     case 'Building2':
@@ -190,20 +187,15 @@ const ServiceDetailPage = () => {
       description: 'Fast website development in Indore with 2-day live staging & 5-6 day launch. 0.8s load speed, 98+ PageSpeed, mobile-first design, WhatsApp lead button & affordable packages.',
       keywords: 'fast website design agency in Indore, 2 day website development service India, high speed website developer in Indore, mobile first web design company in India, click to WhatsApp ads agency India, website development cost in Indore, business website design charges in India, affordable website development agency in Indore, small business website package with WhatsApp button India, website development company in Indore, low cost website maker Indore, website developer in Vijay Nagar Indore, website design company in Rau Indore, TezScale'
     },
-    'social-media': {
-      title: 'Social Media & Reels Marketing Agency in Indore — TezScale',
-      description: 'Viral Instagram reels production & social media marketing agency in Indore. High-converting short-form video shooting, editing, content strategy & community growth.',
-      keywords: 'social media marketing agency in Indore, Instagram reel ads for retail and D2C brands Indore, viral reels making Indore, Instagram growth agency in Vijay Nagar Indore, short video editing agency Indore, B2B marketing agency Indore, TezScale'
+    'export-import-setup-consulting': {
+      title: 'Export-Import Consultant in Indore & India | TezScale EXIM Setup',
+      description: 'Start or scale your global trade business with TezScale. End-to-end export-import setup, IEC registration, verified buyer research, EXIM documentation & customs compliance.',
+      keywords: 'export import consultant in Indore, export import setup India, IEC registration, RCMC, AD Code, GST LUT, verified global B2B buyer research, FOB CIF costing, EXIM documentation, HSN classification, customs compliance India, TezScale'
     },
     'digital-marketing': {
       title: 'Local SEO & Google Maps Top 3 Agency in Indore — TezScale',
       description: 'Dominate Google Maps Top 3 rankings in Indore. Local SEO, Google Business Profile optimization, transactional keyword ranking & organic lead generation.',
       keywords: 'SEO agency in Indore, best SEO company in Indore, local SEO services in Indore, Google Maps Top 3 ranking agency Indore, Google Business Profile optimization service Indore, Google Maps SEO expert in Indore, local business listing optimization Indore, local SEO monthly packages in India, best SEO agency in Madhya Pradesh, SEO company in Vijay Nagar Indore, Google My Business ranking cost in Indore, TezScale'
-    },
-    'meta-ads': {
-      title: 'Meta Ads & WhatsApp Lead Generation Agency Indore — TezScale',
-      description: 'High-ROAS Meta advertising agency in Indore. Facebook, Instagram & Click-to-WhatsApp lead funnels engineered for qualified B2B & local leads with measurable ROI.',
-      keywords: 'Meta ads agency in Indore, Facebook and Instagram ads agency in Indore, click to WhatsApp ads agency India, WhatsApp lead generation funnel agency India, Instagram ads agency in Vijay Nagar Indore, Meta ads specialist in Indore, Meta ads management charges in India, Facebook lead generation package for small business India, performance marketing agency in Indore, TezScale'
     },
     'ecommerce': {
       title: 'E-Commerce Website Development & Scaling in Indore — TezScale',
@@ -448,22 +440,41 @@ const ServiceDetailPage = () => {
                 </div>
               </div>
 
-              {/* Service Icon Box / Visual Summary */}
-              <div className="lg:col-span-4 flex justify-center">
-                <div className="w-full max-w-sm bg-white/10 backdrop-blur-xl rounded-3xl border border-white/15 p-8 shadow-2xl relative overflow-hidden text-center space-y-4">
-                  <div className="absolute top-0 left-0 right-0 h-1.5 bg-gradient-to-r from-[#00A3E0] via-cyan-400 to-blue-500" />
-                  <div className="w-16 h-16 rounded-2xl bg-white/10 text-sky-300 flex items-center justify-center mx-auto shadow-md border border-white/10">
-                    {renderIcon(service.iconName, "w-8 h-8")}
+              {/* Service Visual Image Card: Smoothly hides along with left hero text when video logo reveals */}
+              <div
+                className={`lg:col-span-4 flex justify-center transition-all duration-700 ease-in-out transform ${
+                  contentVisible
+                    ? 'opacity-100 scale-100 translate-y-0 pointer-events-auto'
+                    : 'opacity-0 scale-95 -translate-y-4 pointer-events-none'
+                }`}
+              >
+                <div className="w-full max-w-sm bg-slate-900/70 backdrop-blur-xl rounded-3xl border border-white/15 shadow-2xl relative overflow-hidden group">
+                  <div className="absolute top-0 left-0 right-0 h-1.5 bg-gradient-to-r from-[#00A3E0] via-cyan-400 to-blue-500 z-20" />
+                  <div className="relative h-56 sm:h-64 w-full overflow-hidden">
+                    <img
+                      src={service.heroImage}
+                      alt={service.title}
+                      width="900"
+                      height="600"
+                      className="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-700"
+                      loading="eager"
+                    />
+                    <div className="absolute inset-0 bg-gradient-to-t from-slate-950 via-slate-950/35 to-transparent" />
+                    <div className="absolute top-4 left-4 w-11 h-11 rounded-xl bg-slate-950/75 backdrop-blur-md text-sky-300 flex items-center justify-center shadow-md border border-white/15">
+                      {renderIcon(service.iconName, "w-5 h-5")}
+                    </div>
                   </div>
-                  <div className="text-xs font-bold text-sky-300 uppercase tracking-wider">
-                    {service.category}
-                  </div>
-                  <h3 className="text-xl font-black text-white leading-tight">
-                    {service.title}
-                  </h3>
-                  <div className="pt-3 border-t border-white/10 flex items-center justify-center gap-2 text-xs font-medium text-slate-300">
-                    <ShieldCheck className="w-4 h-4 text-emerald-400" />
-                    <span>Production Specification Verified</span>
+                  <div className="p-5 sm:p-6 text-left space-y-2.5 bg-slate-950/60">
+                    <div className="text-[11px] font-bold text-sky-300 uppercase tracking-wider">
+                      {service.category}
+                    </div>
+                    <h3 className="text-lg sm:text-xl font-black text-white leading-snug">
+                      {service.title}
+                    </h3>
+                    <div className="pt-2.5 border-t border-white/10 flex items-center gap-2 text-xs font-medium text-slate-300">
+                      <ShieldCheck className="w-4 h-4 text-emerald-400 shrink-0" />
+                      <span>Production Specification Verified</span>
+                    </div>
                   </div>
                 </div>
               </div>
@@ -653,7 +664,7 @@ const ServiceDetailPage = () => {
                           name="name"
                           value={formData.name}
                           onChange={handleChange}
-                          placeholder="e.g. Rohan Prajapati"
+                          placeholder="e.g. Shubham Karma"
                           className="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-lg text-xs font-medium focus:ring-1 focus:ring-[#00A3E0] focus:border-[#00A3E0] focus:outline-none transition-all"
                         />
                       </div>
@@ -684,7 +695,7 @@ const ServiceDetailPage = () => {
                           name="email"
                           value={formData.email}
                           onChange={handleChange}
-                          placeholder="rohan@business.com"
+                          placeholder="shubham@business.com"
                           className="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-lg text-xs font-medium focus:ring-1 focus:ring-[#00A3E0] focus:border-[#00A3E0] focus:outline-none transition-all"
                         />
                       </div>

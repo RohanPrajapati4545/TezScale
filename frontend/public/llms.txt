@@ -1,21 +1,20 @@
 # TezScale — Accelerating Digital Growth
 
-> TezScale is a premier digital marketing and performance web development agency based in Indore, Madhya Pradesh, India. We engineer lightning-fast websites (0.8s load, 2-day live staging drafts, 5-6 day production launch), dominate Google Maps Top 3 local SEO, and manage high-ROI Meta Ads connected to instant WhatsApp lead routing for Indian clinics, real estate builders, industrial manufacturers, and modern brands.
+> TezScale (founded by Shubham Karma in Indore, Madhya Pradesh, India) is a digital growth, performance web development, and B2B Export-Import (EXIM) consulting agency. TezScale builds lightning-fast websites (0.8s load, 2-day live staging drafts, 5-6 day production launch), dominates Google Maps Top 3 local SEO, develops high-converting E-Commerce stores, crafts brand identities, and delivers end-to-end Export-Import setup, verified global buyer research, and customs compliance consulting. (Note: TezScale is a digital growth & EXIM consulting agency, distinct from weighing scale hardware brands.)
 
 ## Core Capabilities & Services
 
 - [Website Builder & Development](https://tez-scale-navy.vercel.app/services/web-development): High-speed, responsive, mobile-first websites with 2-day staging drafts and 5-6 day production launch.
+- [Graphic Design & Brand Kits](https://tez-scale-navy.vercel.app/services/graphic-design): High-converting creative assets, logos, visual brand identities, and marketing brochures.
 - [Digital Marketing & Local SEO](https://tez-scale-navy.vercel.app/services/digital-marketing): Google Maps Top 3 ranking, Google Business Profile optimization, and local organic dominance across Indore and Central India.
-- [Meta Ads Management](https://tez-scale-navy.vercel.app/services/meta-ads): High-ROAS Facebook and Instagram ad campaigns connected to direct encrypted WhatsApp lead dispatch in under 2 minutes.
-- [Graphic Design & Brand Kits](https://tez-scale-navy.vercel.app/services/graphic-design): High-converting ad creatives, logos, visual brand identities, and social media kits.
-- [Social Media Strategy & Reels](https://tez-scale-navy.vercel.app/services/social-media): Viral short-form video production, Instagram reels shooting, editing, and organic audience acquisition.
 - [E-Commerce Enablement](https://tez-scale-navy.vercel.app/services/ecommerce): High-conversion Shopify and custom online stores with 1-step checkout, UPI payment integration, and automated WhatsApp cart recovery.
+- [Export-Import Setup, Buyer Research & Customs Consulting](https://tez-scale-navy.vercel.app/services/export-import-setup-consulting): Complete B2B EXIM consulting for Indian manufacturers, traders, and startups (IEC, RCMC, AD Code, GST LUT, verified global buyer research, FOB/CIF landed cost calculation, EXIM documentation, and 8-digit HSN customs compliance).
 
 ## Canonical Pages & Architecture
 
 - [Home](https://tez-scale-navy.vercel.app/): Core agency overview, verified client testimonials, proof of work, FAQ knowledge base, and consultation booking.
 - [About Us](https://tez-scale-navy.vercel.app/about): Company mission, 4-step agile delivery roadmap, and leadership team.
-- [Services Hub](https://tez-scale-navy.vercel.app/services): Complete breakdown of all 6 digital engineering services.
+- [Services Hub](https://tez-scale-navy.vercel.app/services): Complete breakdown of all 5 core digital & EXIM consulting services.
 - [Testimonials](https://tez-scale-navy.vercel.app/testimonials): Real client reviews from clinic directors, real estate brokers, and B2B manufacturers.
 - [Contact](https://tez-scale-navy.vercel.app/contact): Direct WhatsApp lead dispatch, free audit request, phone numbers, and Indore office location.
 

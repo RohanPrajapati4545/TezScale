@@ -1,5 +1,6 @@
 import Lead from '../models/Lead.js';
 import { sendLeadEmails } from '../utils/emailService.js';
+import { invalidateContentCache } from './contentController.js';
 
 // @desc    Submit a new lead from landing page / consultation modal
 // @route   POST /api/leads
@@ -22,8 +23,7 @@ export const createLead = async (req, res) => {
       'Graphic Design',
       'Digital Marketing Support',
       'E-commerce Support',
-      'Social Media Services',
-      'Meta Ads Management',
+      'Export-Import Setup & Consulting',
       'General Consultation',
     ];
     let serviceRequired = req.body.serviceRequired || req.body.service || 'Website Builder & Development';
@@ -130,11 +130,13 @@ export const updateLeadStatus = async (req, res) => {
     if (!lead) {
       return res.status(404).json({ success: false, message: 'Lead not found' });
     }
+    invalidateContentCache();
 
     if (status) lead.status = status;
     if (notes !== undefined) lead.notes = notes;
 
     await lead.save();
+    invalidateContentCache();
 
     res.status(200).json({
       success: true,
@@ -161,6 +163,7 @@ export const deleteLead = async (req, res) => {
     if (!lead) {
       return res.status(404).json({ success: false, message: 'Lead not found' });
     }
+    invalidateContentCache();
 
     res.status(200).json({
       success: true,

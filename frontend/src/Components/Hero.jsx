@@ -221,7 +221,7 @@ const Hero = ({ onOpenConsultation }) => {
           <div className="flex items-center gap-2 text-xs sm:text-sm md:text-base text-slate-200">
             <span className="w-2.5 h-2.5 rounded-full bg-sky-400 animate-pulse shadow-[0_0_8px_rgba(56,189,248,0.9)]" />
             <span className="font-black text-white text-base sm:text-lg md:text-xl tracking-tight">
-              <AnimatedCounter value={heroData.stat1Value || "5K+"} duration={1600} />
+              <AnimatedCounter value={heroData.stat1Value ?? "0"} duration={1600} />
             </span>
             <span className="text-slate-300 font-medium">{heroData.stat1Label || "Clients Scaled"}</span>
           </div>
@@ -232,20 +232,9 @@ const Hero = ({ onOpenConsultation }) => {
           <div className="flex items-center gap-2 text-xs sm:text-sm md:text-base text-slate-200">
             <span className="w-2.5 h-2.5 rounded-full bg-emerald-400 shadow-[0_0_8px_rgba(52,211,153,0.9)]" />
             <span className="font-black text-white text-base sm:text-lg md:text-xl tracking-tight">
-              <AnimatedCounter value={heroData.stat2Value || "300%+"} duration={1700} />
+              <AnimatedCounter value={heroData.stat2Value ?? "0%"} duration={1700} />
             </span>
             <span className="text-slate-300 font-medium">{heroData.stat2Label || "Avg ROAS Growth"}</span>
-          </div>
-
-          <span className="text-slate-500 hidden sm:inline select-none text-base">•</span>
-
-          {/* Stat 3 */}
-          <div className="flex items-center gap-2 text-xs sm:text-sm md:text-base text-slate-200">
-            <span className="w-2.5 h-2.5 rounded-full bg-amber-400 shadow-[0_0_8px_rgba(251,191,36,0.9)]" />
-            <span className="font-black text-white text-base sm:text-lg md:text-xl tracking-tight">
-              <AnimatedCounter value={heroData.stat3Value || "4.9/5"} duration={1500} />
-            </span>
-            <span className="text-slate-300 font-medium">{heroData.stat3Label || "Client Rating"}</span>
           </div>
 
         </div>

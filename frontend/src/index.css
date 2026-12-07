@@ -35,6 +35,17 @@
   scrollbar-width: none;
 }
 
+/* Skip off-screen layout & paint work for below-the-fold sections */
+#services,
+#industries,
+#why-choose-us,
+#testimonials,
+#faq,
+footer#contact {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 600px;
+}
+
 @keyframes floatSmooth {
   0%, 100% {
     transform: translateY(0px);

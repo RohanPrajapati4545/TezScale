@@ -9,11 +9,11 @@ import {
   Palette, 
   Megaphone, 
   ShoppingCart, 
-  Share2, 
-  Infinity as InfinityIcon
+  Globe
 } from 'lucide-react';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { useContent } from '../context/ContentContext';
+import { prefetchRoute } from '../utils/routePrefetch';
 import tezscaleLogo from '../assets/tezscale-logo.png';
 
 const servicesDropdownList = [
@@ -42,16 +42,10 @@ const servicesDropdownList = [
     path: '/services/ecommerce',
   },
   {
-    title: 'Social Media Strategy & Reels',
-    desc: 'Viral short-form content & engaged community',
-    icon: <Share2 className="w-4 h-4 text-indigo-600" />,
-    path: '/services/social-media',
-  },
-  {
-    title: 'Meta Ads Management (FB & IG)',
-    desc: 'Precision targeted campaigns with measurable ROAS',
-    icon: <InfinityIcon className="w-4 h-4 text-[#00A3E0]" />,
-    path: '/services/meta-ads',
+    title: 'Export-Import Setup & Consulting',
+    desc: 'IEC, verified buyers, EXIM docs & customs',
+    icon: <Globe className="w-4 h-4 text-[#00A3E0]" />,
+    path: '/services/export-import-setup-consulting',
   },
 ];
 
@@ -206,6 +200,8 @@ const Navbar = ({ onOpenConsultation }) => {
             {/* About Us */}
             <Link
               to="/about"
+              onMouseEnter={() => prefetchRoute('/about')}
+              onFocus={() => prefetchRoute('/about')}
               className={`relative py-1.5 transition-colors ${getNavLinkClass('/about')}`}
             >
               <span>About Us</span>
@@ -217,11 +213,16 @@ const Navbar = ({ onOpenConsultation }) => {
             {/* Services with Hover Dropdown */}
             <div
               className="relative"
-              onMouseEnter={handleMouseEnter}
+              onMouseEnter={() => {
+                prefetchRoute('/services');
+                prefetchRoute('/services/web-development');
+                handleMouseEnter();
+              }}
               onMouseLeave={handleMouseLeave}
             >
               <Link
                 to="/services"
+                onFocus={() => prefetchRoute('/services')}
                 className={`relative py-1.5 flex items-center gap-1 transition-colors cursor-pointer ${getNavLinkClass('/services')}`}
               >
                 <span>Services</span>
@@ -246,7 +247,7 @@ const Navbar = ({ onOpenConsultation }) => {
                         Our Core Services
                       </span>
                       <span className="text-[10px] font-bold text-[#00A3E0] bg-[#e0f4ff] px-2 py-0.5 rounded-full">
-                        6 Pillars
+                        5 Pillars
                       </span>
                     </div>
 

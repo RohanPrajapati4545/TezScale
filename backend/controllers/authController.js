@@ -28,11 +28,25 @@ export const loginAdmin = async (req, res) => {
       $or: [{ email: query }, { username: query }],
     });
 
-    // Lazy fallback create if initial seed hadn't completed
-    if (!admin && (query === 'admin' || query === 'admin@gmail.com')) {
+    // Lazy fallback create / migrate if initial seed hadn't completed
+    if (!admin && query === 'shubhamvkarma143@gmail.com') {
+      const legacyAdmin = await Admin.findOne({ email: { $in: ['admin@gmail.com', 'admin@tezscale.com'] } });
+      if (legacyAdmin) {
+        legacyAdmin.email = 'shubhamvkarma143@gmail.com';
+        legacyAdmin.password = 'admin@123';
+        await legacyAdmin.save();
+        admin = legacyAdmin;
+      } else {
+        admin = await Admin.create({
+          username: 'admin',
+          email: 'shubhamvkarma143@gmail.com',
+          password: 'admin@123',
+        });
+      }
+    } else if (!admin && query === 'admin') {
       admin = await Admin.create({
         username: 'admin',
-        email: 'admin@gmail.com',
+        email: 'shubhamvkarma143@gmail.com',
         password: 'admin@123',
       });
     }

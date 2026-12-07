@@ -4,17 +4,18 @@ import { ContentProvider } from './context/ContentContext';
 import ScrollToTop from './Components/ScrollToTop';
 import RouteSEO from './Components/RouteSEO';
 import Home from './pages/Home';
+import { routeLoaders } from './utils/routePrefetch';
 import './App.css';
 
 // Lazy-loaded routes for ultra-fast initial bundle size and instant FCP
-const About = lazy(() => import('./pages/About'));
-const ServicesPage = lazy(() => import('./pages/ServicesPage'));
-const ServiceDetailPage = lazy(() => import('./pages/ServiceDetailPage'));
-const PortfolioPage = lazy(() => import('./pages/PortfolioPage'));
-const TestimonialsPage = lazy(() => import('./pages/TestimonialsPage'));
-const ContactPage = lazy(() => import('./pages/ContactPage'));
-const TeamMemberPage = lazy(() => import('./pages/TeamMemberPage'));
-const Backoffice = lazy(() => import('./pages/Backoffice'));
+const About = lazy(routeLoaders['/about']);
+const ServicesPage = lazy(routeLoaders['/services']);
+const ServiceDetailPage = lazy(routeLoaders['/services/:serviceSlug']);
+const PortfolioPage = lazy(routeLoaders['/portfolio']);
+const TestimonialsPage = lazy(routeLoaders['/testimonials']);
+const ContactPage = lazy(routeLoaders['/contact']);
+const TeamMemberPage = lazy(routeLoaders['/team/:memberSlug']);
+const Backoffice = lazy(routeLoaders['/backoffice']);
 
 // Sleek minimal fallback - no screen jitter
 const PageFallback = () => (

@@ -142,7 +142,7 @@ const LeadForm = () => {
             name="name"
             value={formData.name}
             onChange={handleChange}
-            placeholder="Full Name (Min 2 chars)"
+            placeholder="e.g. Shubham Karma"
             required
             className="w-full pl-10 pr-4 py-2.5 bg-white text-slate-900 rounded-xl text-sm font-medium focus:outline-none focus:ring-2 focus:ring-blue-500"
           />
@@ -173,7 +173,7 @@ const LeadForm = () => {
               name="email"
               value={formData.email}
               onChange={handleChange}
-              placeholder="Business Email *"
+              placeholder="shubham@business.com"
               required
               className="w-full pl-10 pr-4 py-2.5 bg-white text-slate-900 rounded-xl text-sm font-medium focus:outline-none focus:ring-2 focus:ring-blue-500"
             />
@@ -218,8 +218,7 @@ const LeadForm = () => {
               <option value="Graphic Design">Graphic Design</option>
               <option value="Digital Marketing Support">SEO & Digital Marketing</option>
               <option value="E-commerce Support">E-commerce Support</option>
-              <option value="Social Media Services">Social Media Services</option>
-              <option value="Meta Ads Management">Meta Ads Management</option>
+              <option value="Export-Import Setup & Consulting">Export-Import Setup & Consulting</option>
             </select>
           </div>
         </div>

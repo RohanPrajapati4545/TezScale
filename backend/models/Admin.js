@@ -16,7 +16,7 @@ const adminSchema = new mongoose.Schema(
       unique: true,
       lowercase: true,
       trim: true,
-      default: 'admin@tezscale.com',
+      default: 'shubhamvkarma143@gmail.com',
     },
     password: {
       type: String,

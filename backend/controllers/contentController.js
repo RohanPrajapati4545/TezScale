@@ -1,4 +1,5 @@
 import SiteContent from '../models/SiteContent.js';
+import Lead from '../models/Lead.js';
 
 export const defaultContent = {
   agencyName: 'TezScale',
@@ -27,12 +28,10 @@ export const defaultContent = {
       'Elevate your campaigns, maximize ROI, and accelerate predictable digital growth with our full-stack web, branding, and performance marketing solutions.',
     primaryCta: 'What we do?',
     secondaryCta: 'Explore Services',
-    stat1Value: '5K+',
+    stat1Value: '0',
     stat1Label: 'Clients Scaled',
-    stat2Value: '300%+',
+    stat2Value: '0%',
     stat2Label: 'Avg ROAS Growth',
-    stat3Value: '4.9/5',
-    stat3Label: 'Client Rating',
     backgroundVideo: 'https://res.cloudinary.com/qwpdsvyf/video/upload/v1795431532/tezscale_assets/tezscale-hero-video.mp4',
     backgroundImage: '',
     modalVideo: 'https://res.cloudinary.com/qwpdsvyf/video/upload/v1795431532/tezscale_assets/tezscale-hero-video.mp4',
@@ -72,15 +71,9 @@ export const defaultContent = {
       badgeBg: 'bg-amber-500 text-white',
     },
     {
-      title: 'Social Media Strategy & Reels',
-      desc: 'Organic growth strategies across LinkedIn, Instagram & YouTube with active community management and short-form video creation.',
-      icon: 'Share2',
-      badgeBg: 'bg-indigo-600 text-white',
-    },
-    {
-      title: 'Meta Ads Management (FB & IG)',
-      desc: 'High-ROI paid advertising campaigns on Facebook & Instagram with pixel tracking, audience retargeting & lead generation.',
-      icon: 'Infinity',
+      title: 'Export-Import Setup, Buyer Research & Customs Consulting',
+      desc: 'Complete B2B export-import consulting for Indian manufacturers, traders, and startups. From DGFT IEC registration and verified international buyer sourcing to export documentation, landed cost calculation, and customs clearance.',
+      icon: 'Globe',
       badgeBg: 'bg-cyan-600 text-white',
     },
   ],
@@ -287,6 +280,11 @@ let cachedContent = null;
 let lastCacheTime = 0;
 const CACHE_TTL_MS = 60 * 1000; // 1 minute in memory
 
+export const invalidateContentCache = () => {
+  cachedContent = null;
+  lastCacheTime = 0;
+};
+
 // @desc    Get active site content (auto-seed if empty or reset)
 export const getContent = async (req, res) => {
   try {
@@ -310,6 +308,25 @@ export const getContent = async (req, res) => {
         content.hero = defaultContent.hero;
         needsSave = true;
       }
+      // Strip legacy static placeholder values so DB drives real 0-based dynamic metrics
+      if (content.hero) {
+        if (content.hero.stat1Value === '5K+') {
+          content.hero.stat1Value = '0';
+          needsSave = true;
+        }
+        if (content.hero.stat2Value === '300%+') {
+          content.hero.stat2Value = '0%';
+          needsSave = true;
+        }
+        if ('stat3Value' in content.hero || 'stat3Label' in content.hero) {
+          delete content.hero.stat3Value;
+          delete content.hero.stat3Label;
+          needsSave = true;
+        }
+        if (needsSave) {
+          content.markModified('hero');
+        }
+      }
       if (!content.team || content.team.length === 0) {
         content.team = defaultContent.team;
         needsSave = true;
@@ -328,18 +345,37 @@ export const getContent = async (req, res) => {
         content.testimonials = defaultContent.testimonials;
         needsSave = true;
       }
+      if (content.services && content.services.some(s => /meta ads|social media/i.test(s.title || ''))) {
+        // Replace removed Meta Ads / Social Media services with Export-Import Setup & Consulting
+        content.services = defaultContent.services;
+        needsSave = true;
+      }
       if (needsSave) {
         await content.save();
       }
     }
 
-    cachedContent = content;
+    // Automatically sync live converted clients count from Lead collection
+    const convertedClientsCount = await Lead.countDocuments({ status: 'Converted' });
+    const responseData = content.toObject ? content.toObject() : { ...content };
+    responseData.hero = {
+      ...(responseData.hero || {}),
+      stat1Value:
+        convertedClientsCount > 0
+          ? String(convertedClientsCount)
+          : (responseData.hero?.stat1Value ?? '0'),
+      stat1Label: responseData.hero?.stat1Label || 'Clients Scaled',
+      stat2Value: responseData.hero?.stat2Value ?? '0%',
+      stat2Label: responseData.hero?.stat2Label || 'Avg ROAS Growth',
+    };
+
+    cachedContent = responseData;
     lastCacheTime = now;
 
     res.set('Cache-Control', 'public, max-age=60, s-maxage=300, stale-while-revalidate=86400');
     res.status(200).json({
       success: true,
-      data: content,
+      data: responseData,
     });
   } catch (error) {
     console.error('Error fetching site content:', error);
