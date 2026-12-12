@@ -260,6 +260,21 @@ export const defaultContent = {
         linkedin: 'https://linkedin.com',
       },
     },
+    {
+      slug: 'luv-chouhan',
+      name: 'Luv Chouhan',
+      role: 'Video Editor & Motion Graphics Designer',
+      badge: 'Video Editor & Motion Graphics',
+      service: 'graphic-design',
+      serviceName: 'Graphic Design & Brand Kits',
+      experience: '2+ Years Freelance • 150+ Videos Edited',
+      image: '/luv-chouhan.webp',
+      portfolio: 'https://xyronix.framer.website/',
+      bio: 'Freelance Video Editor & Motion Graphics Designer with 2+ years of experience and 150+ videos edited across Reels, Shorts, commercial ads, SaaS videos, and motion graphics using Premiere Pro, After Effects, CapCut & Figma.',
+      social: {
+        portfolio: 'https://xyronix.framer.website/',
+      },
+    },
   ],
   ctaBanner: {
     title: 'Ready to Scale Your Business Digitally?',
@@ -330,15 +345,24 @@ export const getContent = async (req, res) => {
       if (!content.team || content.team.length === 0) {
         content.team = defaultContent.team;
         needsSave = true;
-      } else if (content.team.some(m => m.slug === 'asdfasdfsdf' || m.id === 'asdfasdfsdf' || m.name?.toLowerCase().includes('asdf'))) {
-        // Replace placeholder asdfasdfsdf with Founder Shubham Karma
-        content.team = content.team.map(m => {
-          if (m.slug === 'asdfasdfsdf' || m.id === 'asdfasdfsdf' || m.name?.toLowerCase().includes('asdf')) {
-            return defaultContent.team.find(t => t.slug === 'shubham-karma');
-          }
-          return m;
-        });
-        needsSave = true;
+      } else {
+        const beforeLen = content.team.length;
+        content.team = content.team.filter(
+          (m) => !/(asdf|fdfs|sdfsd|qwer)/i.test(`${m?.slug || ''} ${m?.id || ''} ${m?.name || ''}`)
+        );
+        if (content.team.length !== beforeLen) {
+          needsSave = true;
+        }
+        const founder = defaultContent.team.find(t => t.slug === 'shubham-karma');
+        if (founder && !content.team.some(m => m.slug === 'shubham-karma')) {
+          content.team.unshift(founder);
+          needsSave = true;
+        }
+        const luvMember = defaultContent.team.find(t => t.slug === 'luv-chouhan');
+        if (luvMember && !content.team.some(m => m.slug === 'luv-chouhan')) {
+          content.team.push(luvMember);
+          needsSave = true;
+        }
       }
       if (content.testimonials && content.testimonials.some(t => t.name === 'Rohit Sharma' || t.name === 'Rajesh Singhal' || t.name === 'Ananya Verma')) {
         // Strip dummy testimonials from database

@@ -31,7 +31,7 @@ export const servicesData = [
     badge: 'Indore • Transparent Pricing & 2-Day Live Demo',
     heroHeadline: 'Affordable, High-Speed Web Development in Indore Engineered for Maximum Growth',
     shortDesc: 'Affordable, transparent website development in Indore. Ultra-fast 0.8s load speed, 2-day live demo, and direct WhatsApp lead routing with zero agency markups.',
-    longDesc: 'We build high-performance, mobile-ready websites for Indian businesses right here in Indore. Designed to load in under 1 second even on mobile data and convert visitors into direct customer inquiries with transparent pricing from ₹14,999 and GST invoice available.',
+    longDesc: 'We build high-performance, mobile-ready websites for Indian businesses right here in Indore. Designed to load in under 1 second even on mobile data and convert visitors into direct customer inquiries with budget-friendly pricing below market rates and GST invoice available.',
     color: '#00A3E0',
     lightBg: 'bg-[#e0f4ff]',
     textAccent: 'text-[#00A3E0]',
@@ -49,7 +49,7 @@ export const servicesData = [
       'Google SEO Ready with local business schema and instant indexing',
       'Free SSL certificates, custom domain setup & 24/7 uptime monitoring',
       'Interactive location Google Maps embed and direct call integration',
-      'Transparent pricing from ₹14,999 with official GST invoice provided',
+      'Budget-friendly pricing below market rates with official GST invoice provided',
       'Live website preview ready in 2 days and full launch in 5–6 business days',
     ],
     process: [

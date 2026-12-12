@@ -401,6 +401,52 @@ export const teamMembers = [
         desc: 'Comprehensive functional and responsive testing protocol ensuring flawless user flows, appointment forms, and checkout performance.'
       }
     ]
+  },
+  {
+    id: 'luv-chouhan',
+    slug: 'luv-chouhan',
+    name: 'Luv Chouhan',
+    role: 'Video Editor & Motion Graphics Designer',
+    badge: 'Video Editor & Motion Graphics',
+    service: 'graphic-design',
+    serviceName: 'Graphic Design & Brand Kits',
+    experience: '2+ Years Freelance Experience • 150+ Videos Edited',
+    image: '/luv-chouhan.webp',
+    imageClass: 'object-cover object-top',
+    portfolio: 'https://xyronix.framer.website/',
+    social: {
+      portfolio: 'https://xyronix.framer.website/',
+    },
+    bio: 'Freelance Video Editor & Motion Graphics Designer with 2+ years of experience and 150+ videos edited across Reels, Shorts, commercial ads, SaaS videos, and motion graphics—focused on clean, high-performing edits that communicate clearly and deliver real results.',
+    technicalSkills: {
+      languagesFrontend: ['Reels & Shorts Editing', 'Commercial Ads', 'SaaS Product Videos', 'Motion Graphics'],
+      backendArchitecture: ['Storytelling & Pacing', 'Visual Hooks', 'Color Grading', 'Sound Design'],
+      databasesCaching: ['Conversion-Focused Edits', 'Brand Visual Consistency'],
+      authRealtime: ['Clean Typography Animation', 'UI/UX Motion Previews'],
+      toolsDevops: ['Premiere Pro', 'After Effects', 'CapCut', 'Figma']
+    },
+    professionalExperience: [
+      {
+        company: 'TezScale Creative Studio',
+        role: 'Video Editor & Motion Graphics Designer',
+        duration: 'Present',
+        description: 'Creating clean, high-performing commercial ads, SaaS explainers, Reels, Shorts, and motion graphics focused on measurable client engagement.',
+        highlights: [
+          'Edited 150+ videos across Reels, Shorts, commercial ads, and SaaS product showcases.',
+          'Combined Premiere Pro, After Effects, CapCut, and Figma for crisp brand-aligned motion storytelling.'
+        ]
+      }
+    ],
+    projects: [
+      {
+        name: 'Xyronix Video & Motion Portfolio',
+        url: 'https://xyronix.framer.website/',
+        category: 'Commercial Ads, SaaS & Motion Graphics',
+        badge: '150+ Videos Edited',
+        tech: ['Premiere Pro', 'After Effects', 'CapCut', 'Figma'],
+        desc: 'Curated showcase of high-converting Reels, Shorts, SaaS explainers, and commercial video campaigns.'
+      }
+    ]
   }
 ];
 

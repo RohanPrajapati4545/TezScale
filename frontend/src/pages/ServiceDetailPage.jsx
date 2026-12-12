@@ -117,7 +117,7 @@ const easyCostPackages = [
     name: 'Starter Launchpad',
     badge: 'Easy Cost • Pocket Friendly',
     tagline: 'Best for Doctors, Clinics, Local Businesses & Startups',
-    subtitle: 'Transparent Pricing from ₹14,999 • GST Invoice Available • Zero Hidden Fees',
+    subtitle: 'Budget-Friendly Pricing Below Market Rate • GST Invoice Available • Zero Hidden Fees',
     delivery: '⚡ 2-Day Staging Delivery',
     popular: false,
     features: [
@@ -183,29 +183,29 @@ const ServiceDetailPage = () => {
   // Laser-targeted SEO keyword configuration per service slug
   const seoConfig = {
     'web-development': {
-      title: 'Fast Website Development in Indore | 2-Day Live Draft — TezScale',
-      description: 'Fast website development in Indore with 2-day live staging & 5-6 day launch. 0.8s load speed, 98+ PageSpeed, mobile-first design, WhatsApp lead button & affordable packages.',
-      keywords: 'fast website design agency in Indore, 2 day website development service India, high speed website developer in Indore, mobile first web design company in India, click to WhatsApp ads agency India, website development cost in Indore, business website design charges in India, affordable website development agency in Indore, small business website package with WhatsApp button India, website development company in Indore, low cost website maker Indore, website developer in Vijay Nagar Indore, website design company in Rau Indore, TezScale'
+      title: 'Website Builder & Development | TezScale',
+      description: 'Fast, mobile-ready business website development in Indore by TezScale. High-speed architecture, WhatsApp enquiry routing, local SEO schema & 2-day delivery.',
+      keywords: 'website builder and development, web development company in Indore, fast website design agency in Indore, business website development India, TezScale'
     },
     'export-import-setup-consulting': {
-      title: 'Export-Import Consultant in Indore & India | TezScale EXIM Setup',
-      description: 'Start or scale your global trade business with TezScale. End-to-end export-import setup, IEC registration, verified buyer research, EXIM documentation & customs compliance.',
-      keywords: 'export import consultant in Indore, export import setup India, IEC registration, RCMC, AD Code, GST LUT, verified global B2B buyer research, FOB CIF costing, EXIM documentation, HSN classification, customs compliance India, TezScale'
+      title: 'Export-Import Setup & Consulting | TezScale',
+      description: 'Complete B2B export-import consulting by TezScale: DGFT IEC registration, RCMC, AD Code, GST LUT, verified international buyer research, FOB/CIF costing & customs compliance.',
+      keywords: 'export import setup consulting, export import consultant in Indore, IEC registration, RCMC, AD Code, GST LUT, verified global B2B buyer research, EXIM documentation, customs compliance India, TezScale'
     },
     'digital-marketing': {
-      title: 'Local SEO & Google Maps Top 3 Agency in Indore — TezScale',
-      description: 'Dominate Google Maps Top 3 rankings in Indore. Local SEO, Google Business Profile optimization, transactional keyword ranking & organic lead generation.',
-      keywords: 'SEO agency in Indore, best SEO company in Indore, local SEO services in Indore, Google Maps Top 3 ranking agency Indore, Google Business Profile optimization service Indore, Google Maps SEO expert in Indore, local business listing optimization Indore, local SEO monthly packages in India, best SEO agency in Madhya Pradesh, SEO company in Vijay Nagar Indore, Google My Business ranking cost in Indore, TezScale'
+      title: 'Digital Marketing Support (Local SEO) | TezScale',
+      description: 'Dominate Google Maps Top 3 rankings in Indore with TezScale. Local SEO, Google Business Profile optimization, keyword ranking & organic customer inquiries.',
+      keywords: 'digital marketing support SEO, local SEO services in Indore, Google Maps Top 3 ranking agency Indore, Google Business Profile optimization, TezScale'
     },
     'ecommerce': {
-      title: 'E-Commerce Website Development & Scaling in Indore — TezScale',
-      description: 'E-commerce website development & Shopify store scaling in Indore. 1-step checkout, UPI payment gateways, automated WhatsApp abandoned cart recovery & Meta Ads.',
-      keywords: 'ecommerce website development company in Indore, Shopify store development agency in Indore, ecommerce website development cost in India, Shopify store setup charges in India, ecommerce marketing agency for D2C brands India, fast 1-step checkout ecommerce website India, UPI payment gateway integration website developer India, abandoned cart WhatsApp recovery setup India, TezScale'
+      title: 'E-Commerce Enablement & Scaling | TezScale',
+      description: 'High-converting E-Commerce website development & online store setup in Indore by TezScale. 1-step checkout, UPI payment gateways & automated WhatsApp cart recovery.',
+      keywords: 'ecommerce enablement and scaling, ecommerce website development company in Indore, Shopify store development, UPI payment gateway, TezScale'
     },
     'graphic-design': {
-      title: 'Logo, Brand Kit & Ad Creative Design in Indore — TezScale',
-      description: 'Professional graphic design & brand kit agency in Indore. High-converting ad creatives, 3D visual identities, logos, brochures & complete visual branding packages.',
-      keywords: 'graphic design and branding agency in Indore, logo and brand kit designer in Indore, ad creatives designer, marketing brochures Indore, brand identity designer Vijay Nagar Indore, TezScale'
+      title: 'Graphic Design, Video Editing & Brand Kits | TezScale',
+      description: 'Professional graphic design, video editing, motion graphics & brand kit agency in Indore by TezScale. Logos, ad creatives, commercial reels & visual brand identities.',
+      keywords: 'graphic design and brand kits, video editing motion graphics Indore, logo and brand kit designer in Indore, ad creatives designer, TezScale'
     }
   };
 
@@ -893,6 +893,72 @@ const ServiceDetailPage = () => {
                     </div>
                   </div>
                 ))}
+              </div>
+            </div>
+          </section>
+        )}
+
+        {/* Dedicated Creative & Video Team Section (Featured on Graphic Design Panel) */}
+        {service.slug === 'graphic-design' && (
+          <section className="py-20 bg-slate-50 border-t border-slate-200/80">
+            <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 text-left">
+              <div className="text-center max-w-3xl mx-auto space-y-4 mb-12">
+                <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-purple-100 text-purple-700 text-xs font-bold uppercase tracking-wider">
+                  <Users className="w-3.5 h-3.5 text-purple-600" />
+                  <span>TezScale Creative &amp; Motion Team</span>
+                </div>
+                <h2 className="text-3xl sm:text-4xl font-extrabold text-slate-900 tracking-tight">
+                  Meet Our Video &amp; Motion Graphics Specialist
+                </h2>
+              </div>
+
+              <div className="bg-white rounded-3xl border border-slate-200/90 shadow-sm hover:shadow-xl transition-all duration-300 p-6 sm:p-8 flex flex-col md:flex-row items-center md:items-start gap-6 sm:gap-8">
+                <div className="relative w-32 h-32 sm:w-36 sm:h-36 rounded-2xl overflow-hidden bg-slate-100 border-2 border-purple-400/40 shrink-0 shadow-md">
+                  <img
+                    src="/luv-chouhan.webp"
+                    alt="Luv Chouhan - Video Editor & Motion Graphics Designer at TezScale"
+                    loading="lazy"
+                    className="w-full h-full object-cover object-top"
+                  />
+                  <span className="absolute bottom-2 right-2 text-[10px] font-bold text-white bg-slate-900/85 backdrop-blur-md px-2 py-0.5 rounded-md">
+                    150+ Videos
+                  </span>
+                </div>
+                <div className="flex-1 space-y-3 text-center md:text-left">
+                  <span className="inline-block text-[11px] font-extrabold text-purple-700 uppercase tracking-wider bg-purple-50 px-2.5 py-1 rounded-md">
+                    2+ Years Freelance Experience • 150+ Videos Edited
+                  </span>
+                  <h3 className="text-2xl font-black text-slate-900">Luv Chouhan</h3>
+                  <div className="text-xs font-bold text-slate-600">Video Editor &amp; Motion Graphics Designer</div>
+                  <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
+                    Freelance Video Editor &amp; Motion Graphics Designer specializing in Reels, Shorts, commercial ads, SaaS videos, and motion graphics—focused on clean, high-performing edits that communicate clearly and deliver real results.
+                  </p>
+                  <div className="flex flex-wrap justify-center md:justify-start gap-2 pt-1">
+                    {['Premiere Pro', 'After Effects', 'CapCut', 'Figma'].map((tool) => (
+                      <span key={tool} className="text-[11px] font-semibold bg-slate-100 text-slate-700 px-2.5 py-1 rounded-lg border border-slate-200">
+                        {tool}
+                      </span>
+                    ))}
+                  </div>
+                  <div className="pt-3 flex flex-wrap justify-center md:justify-start items-center gap-4">
+                    <a
+                      href="https://xyronix.framer.website/"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-1.5 text-xs font-bold text-white bg-[#00A3E0] hover:bg-[#008bc0] px-4 py-2 rounded-xl shadow-xs transition-colors"
+                    >
+                      <span>View Portfolio</span>
+                      <ExternalLink className="w-3.5 h-3.5" />
+                    </a>
+                    <Link
+                      to="/team/luv-chouhan"
+                      className="inline-flex items-center gap-1.5 text-xs font-bold text-[#00A3E0] hover:text-[#008bc0] transition-colors"
+                    >
+                      <span>View Full Profile</span>
+                      <ArrowRight className="w-3.5 h-3.5" />
+                    </Link>
+                  </div>
+                </div>
               </div>
             </div>
           </section>

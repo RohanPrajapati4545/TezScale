@@ -40,10 +40,10 @@ const detailedServices = [
       '1-Click WhatsApp Chat Button for Instant Customer Inquiries',
       '100% Mobile-Friendly & responsive on all smartphone screens',
       'Google SEO Ready with local business schema & instant indexing',
-      'Transparent pricing from ₹14,999 with GST invoice available',
+      'Budget-friendly pricing below market rates with GST invoice available',
     ],
     tech: ['Fast 1-Second Loading', 'Mobile-Friendly', 'Google SEO Ready', '1-Click WhatsApp'],
-    stats: 'Plans from ₹14,999 • 2-Day Demo',
+    stats: 'Below-Market Pricing • 2-Day Delivery',
   },
   {
     id: 'graphic-design',

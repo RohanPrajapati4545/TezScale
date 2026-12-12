@@ -81,7 +81,7 @@ const ConsultationModal = ({ isOpen, onClose }) => {
     }
 
     if (!consent) {
-      setError('Please agree to receive your free audit and updates on WhatsApp');
+      setError('Please agree to receive your enquiry response and updates on WhatsApp');
       return;
     }
 
@@ -157,7 +157,7 @@ const ConsultationModal = ({ isOpen, onClose }) => {
         <div className="px-5 sm:px-6 py-4 border-b border-slate-800 flex items-start justify-between shrink-0 bg-slate-900/90">
           <div className="text-left pr-4">
             <h2 id="modal-growth-heading" className="font-heading font-semibold text-[18px] sm:text-[20px] text-white tracking-tight leading-[1.30] flex items-center gap-2">
-              <span>Get Your Free Website & Growth Plan</span>
+              <span>Send Your Business Enquiry</span>
               <span className="w-2 h-2 rounded-full bg-[#0EA5E9] animate-pulse" />
             </h2>
             <p className="font-sans font-normal text-[13px] sm:text-[14px] text-slate-400 mt-1 leading-relaxed">
@@ -261,14 +261,14 @@ const ConsultationModal = ({ isOpen, onClose }) => {
                 <label htmlFor="modal-consent" className="flex items-start gap-2.5 cursor-pointer select-none">
                   <input
                     id="modal-consent"
-                    aria-label="I agree to receive my free audit and updates on WhatsApp"
+                    aria-label="I agree to receive my enquiry response and updates on WhatsApp"
                     type="checkbox"
                     checked={consent}
                     onChange={(e) => setConsent(e.target.checked)}
                     className="w-4 h-4 rounded border-slate-700 bg-slate-800 text-[#0EA5E9] focus:ring-[#0EA5E9] mt-0.5 cursor-pointer accent-[#0EA5E9]"
                   />
                   <span className="font-sans text-xs text-slate-400 leading-snug">
-                    I agree to receive my free audit and updates on WhatsApp/Call as per the Privacy Policy.
+                    I agree to receive my enquiry response and updates on WhatsApp/Call as per the Privacy Policy.
                   </span>
                 </label>
               </div>
@@ -286,7 +286,7 @@ const ConsultationModal = ({ isOpen, onClose }) => {
                   </>
                 ) : (
                   <>
-                    <span>Get My Free Audit on WhatsApp</span>
+                    <span>Send Enquiry on WhatsApp</span>
                     <ArrowRight className="w-4 h-4 ml-0.5" />
                   </>
                 )}
@@ -296,9 +296,9 @@ const ConsultationModal = ({ isOpen, onClose }) => {
               <div className="flex items-center justify-center gap-2 text-[11px] text-slate-400 pt-1 font-sans">
                 <span className="flex items-center gap-1"><Lock className="w-3 h-3 text-emerald-400" /> 256-Bit SSL Encrypted</span>
                 <span>•</span>
-                <span>Fast WhatsApp Audit</span>
+                <span>Fast WhatsApp Response</span>
                 <span>•</span>
-                <span>100% Free & No Spam</span>
+                <span>Direct Specialist Support</span>
               </div>
             </form>
           )}

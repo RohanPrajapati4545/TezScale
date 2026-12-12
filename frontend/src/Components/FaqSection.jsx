@@ -9,7 +9,7 @@ const faqs = [
   },
   {
     q: 'How much does a business website cost in Indore and India in 2026?',
-    a: 'In 2026, professional high-speed business websites in India range from ₹8,000 to ₹35,000 depending on scope. TezScale offers pocket-friendly, easy-cost packages with 0.8s load speed, 1-tap WhatsApp lead buttons, free SSL, and zero recurring vendor lock-in fees.',
+    a: 'TezScale offers ultra-affordable, below-market-rate packages tailored to your business needs—complete with 0.8s load speed, 1-tap WhatsApp lead buttons, free SSL, GST invoice, and zero hidden agency fees.',
   },
   {
     q: 'How to rank a business in Google Maps Top 3 in Indore?',

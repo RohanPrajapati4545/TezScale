@@ -168,6 +168,23 @@ const growthArchitects = [
       linkedin: 'https://linkedin.com',
     },
   },
+  {
+    id: 'luv-chouhan',
+    slug: 'luv-chouhan',
+    name: 'Luv Chouhan',
+    role: 'Video Editor & Motion Graphics Designer',
+    badge: 'Video Editor & Motion Graphics',
+    service: 'graphic-design',
+    serviceName: 'Graphic Design & Brand Kits',
+    experience: '2+ Years Freelance • 150+ Videos Edited',
+    image: '/luv-chouhan.webp',
+    imageClass: 'object-cover object-top',
+    bio: 'Freelance Video Editor & Motion Graphics Designer with 2+ years of experience and 150+ videos edited across Reels, Shorts, commercial ads, SaaS videos, and motion graphics using Premiere Pro, After Effects, CapCut & Figma.',
+    portfolio: 'https://xyronix.framer.website/',
+    social: {
+      portfolio: 'https://xyronix.framer.website/',
+    },
+  },
 ];
 
 const About = () => {
@@ -222,7 +239,7 @@ const About = () => {
       badge.includes('growth') || badge.includes('marketing') || badge.includes('seo') || badge.includes('logistics') ||
       role.includes('growth') || role.includes('marketing') || role.includes('seo') || role.includes('logistics')
     )) return true;
-    if (svcId === 'graphic-design' && (badge.includes('design') || badge.includes('brand') || role.includes('design'))) return true;
+    if (svcId === 'graphic-design' && (badge.includes('design') || badge.includes('brand') || badge.includes('video') || badge.includes('motion') || role.includes('design') || role.includes('video'))) return true;
     if (svcId === 'export-import-setup-consulting' && (badge.includes('export') || badge.includes('import') || badge.includes('logistics') || role.includes('logistics') || role.includes('exim'))) return true;
     if (svcId === 'video-editing' && (badge.includes('video') || badge.includes('editor') || role.includes('video'))) return true;
     return false;
@@ -638,8 +655,20 @@ const About = () => {
                           {member.bio}
                         </p>
 
-                        {/* Social Icons Strip: Only LinkedIn & GitHub */}
+                        {/* Social & Portfolio Icons Strip */}
                         <div className="flex items-center gap-2 mt-4 pt-3.5 border-t border-slate-100 min-h-[44px]">
+                          {(member.portfolio || member.social?.portfolio) && (
+                            <a
+                              href={member.portfolio || member.social?.portfolio}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              aria-label="Portfolio"
+                              title="View Portfolio"
+                              className="w-8 h-8 rounded-xl bg-sky-50 hover:bg-[#00A3E0] hover:text-white text-[#00A3E0] flex items-center justify-center transition-colors shadow-2xs"
+                            >
+                              <Globe className="w-4 h-4" />
+                            </a>
+                          )}
                           {(member.github || member.social?.github) && (
                             <a
                               href={member.github || member.social?.github}

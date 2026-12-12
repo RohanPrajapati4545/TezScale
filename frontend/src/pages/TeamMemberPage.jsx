@@ -183,8 +183,19 @@ const TeamMemberPage = () => {
                     {member.bio}
                   </p>
 
-                  {/* Social Links: Only LinkedIn & GitHub */}
+                  {/* Social & Portfolio Links */}
                   <div className="pt-2 flex flex-wrap items-center gap-3">
+                    {(member.portfolio || member.social?.portfolio) && (
+                      <a
+                        href={member.portfolio || member.social?.portfolio}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-[#00A3E0] hover:bg-[#008bc0] text-white border border-sky-400/40 text-xs font-semibold backdrop-blur-md transition-all shadow-md"
+                      >
+                        <ExternalLink className="w-4 h-4 text-white" />
+                        <span>View Portfolio</span>
+                      </a>
+                    )}
                     {(member.linkedin || member.social?.linkedin) && (
                       <a
                         href={member.linkedin || member.social?.linkedin}

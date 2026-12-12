@@ -390,6 +390,22 @@ export const defaultSiteContent = {
         linkedin: 'https://linkedin.com',
       },
     },
+    {
+      id: 'luv-chouhan',
+      slug: 'luv-chouhan',
+      name: 'Luv Chouhan',
+      role: 'Video Editor & Motion Graphics Designer',
+      badge: 'Video Editor & Motion Graphics',
+      service: 'graphic-design',
+      serviceName: 'Graphic Design & Brand Kits',
+      experience: '2+ Years Freelance • 150+ Videos Edited',
+      image: '/luv-chouhan.webp',
+      portfolio: 'https://xyronix.framer.website/',
+      bio: 'Freelance Video Editor & Motion Graphics Designer with 2+ years of experience and 150+ videos edited across Reels, Shorts, commercial ads, SaaS videos, and motion graphics using Premiere Pro, After Effects, CapCut & Figma.',
+      social: {
+        portfolio: 'https://xyronix.framer.website/',
+      },
+    },
   ],
   faqs: [
     {
@@ -476,33 +492,29 @@ export const defaultSiteContent = {
 };
 
 // Key for fast offline & instant local persistence
-const STORAGE_KEY = 'tezscale_cached_content_v9';
+const STORAGE_KEY = 'tezscale_cached_content_v10';
 export const STORAGE_TEAM_KEY = 'tezscale_custom_team';
 export const STORAGE_TESTIMONIALS_KEY = 'tezscale_custom_testimonials';
+
+const isGarbageMember = (member) => {
+  const hay = `${member?.slug || ''} ${member?.id || ''} ${member?.name || ''}`.toLowerCase();
+  return /(asdf|fdfs|sdfsd|qwer)/.test(hay);
+};
 
 const cleanseTeam = (teamList) => {
   if (!Array.isArray(teamList)) return teamList;
   const founder = defaultSiteContent.team.find((m) => m.slug === 'shubham-karma');
-  let hasFounder = false;
-  const result = teamList.map((member) => {
-    if (
-      member.slug === 'asdfasdfsdf' ||
-      member.id === 'asdfasdfsdf' ||
-      member.name?.toLowerCase().includes('asdf') ||
-      member.role?.toLowerCase().includes('asdf')
-    ) {
-      hasFounder = true;
-      return founder || member;
-    }
-    if (member.slug === 'shubham-karma') {
-      hasFounder = true;
-    }
-    return member;
-  });
-  if (!hasFounder && founder) {
-    result.push(founder);
+  const luv = defaultSiteContent.team.find((m) => m.slug === 'luv-chouhan');
+
+  const cleaned = teamList.filter((member) => !isGarbageMember(member));
+
+  if (founder && !cleaned.some((m) => m.slug === 'shubham-karma')) {
+    cleaned.unshift(founder);
   }
-  return result;
+  if (luv && !cleaned.some((m) => m.slug === 'luv-chouhan')) {
+    cleaned.push(luv);
+  }
+  return cleaned;
 };
 
 const getInitialContent = () => {

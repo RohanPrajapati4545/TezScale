@@ -82,9 +82,9 @@ const Hero = ({ onOpenConsultation }) => {
   return (
     <section
       id="home"
-      className="relative min-h-screen min-h-[100dvh] w-full flex flex-col justify-between pt-24 sm:pt-28 lg:pt-24 pb-8 sm:pb-12 overflow-hidden bg-[#070913] text-white"
+      className="relative w-full flex flex-col overflow-hidden bg-[#070913] text-white"
     >
-      {/* Dynamic Background: Full-bleed responsive video covering 100% of mobile and desktop viewports */}
+      {/* Dynamic Background: Full-bleed responsive video covering 100% of the Hero section */}
       <div className="absolute inset-0 overflow-hidden pointer-events-none z-0">
         {/* Background image if set in backoffice */}
         {(heroData.backgroundImage || mediaData.homeHeroBgImage) && (
@@ -105,7 +105,7 @@ const Hero = ({ onOpenConsultation }) => {
           playsInline
           preload="metadata"
           aria-hidden="true"
-          className={`w-full h-full object-cover object-center transform -translate-y-6 sm:-translate-y-8 md:-translate-y-10 lg:-translate-y-12 scale-105 sm:scale-108 transition-opacity duration-700 ease-in-out ${contentVisible ? 'opacity-70 sm:opacity-80' : 'opacity-100'
+          className={`w-full h-full object-cover object-center transform -translate-y-8 sm:-translate-y-10 md:-translate-y-12 lg:-translate-y-14 scale-110 sm:scale-115 transition-opacity duration-700 ease-in-out ${contentVisible ? 'opacity-70 sm:opacity-80' : 'opacity-100'
             }`}
         >
           <source src={heroData.backgroundVideo || mediaData.homeHeroVideo || "/tezscale-hero-video.mp4"} type="video/mp4" />
@@ -141,8 +141,8 @@ const Hero = ({ onOpenConsultation }) => {
         <div className="absolute bottom-0 inset-x-0 h-24 bg-gradient-to-t from-[#070913] to-transparent pointer-events-none" />
       </div>
 
-      {/* Main Centered Content */}
-      <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 text-center relative z-10 flex-1 flex flex-col justify-center items-center w-full py-4 sm:py-6">
+      {/* Main Centered Content (100% viewport height up to the 3 trust badges on every screen) */}
+      <div className="min-h-screen min-h-[100dvh] max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 text-center relative z-10 flex flex-col justify-center items-center w-full pt-24 sm:pt-28 pb-10">
 
         {/* Content ABOVE the buttons: 100% permanently visible on mobile screen (never disappears) */}
         <div
@@ -151,34 +151,34 @@ const Hero = ({ onOpenConsultation }) => {
             : 'opacity-100 scale-100 translate-y-0 pointer-events-auto md:opacity-0 md:scale-95 md:-translate-y-4 md:pointer-events-none'
             }`}
         >
-          {/* Eyebrow Pill Badge (Inter 13px/12px SemiBold, Title Case) */}
-          <div className="inline-flex items-center px-4 py-1.5 rounded-full bg-white/[0.08] hover:bg-white/[0.12] backdrop-blur-md border border-white/20 text-slate-200 text-xs sm:text-[13px] font-semibold leading-[1.20] font-sans transition-all shadow-sm mb-4 sm:mb-5 select-none">
+          {/* Eyebrow Pill Badge */}
+          <div className="inline-flex items-center px-4 py-1.5 rounded-full bg-white/[0.08] hover:bg-white/[0.12] backdrop-blur-md border border-white/20 text-slate-200 text-xs sm:text-sm font-semibold leading-[1.20] font-sans transition-all shadow-sm mb-5 sm:mb-6 select-none">
             <span>Indore’s Digital Growth Partner for Local & B2B Businesses</span>
           </div>
 
-          {/* Main Headline (H1 — Plus Jakarta Sans 46px Desktop / 30px Mobile, Bold 700, 1.15 line height) */}
-          <h1 className="font-heading font-bold text-[30px] sm:text-[38px] md:text-[46px] text-white tracking-tight leading-[1.15] max-w-4xl mx-auto mb-4 sm:mb-5">
-            Get More Daily Customer Inquiries with a{' '}
+          {/* Main Headline (Enlarged & Balanced) */}
+          <h1 className="font-heading font-bold text-[34px] sm:text-[44px] md:text-[52px] lg:text-[56px] text-white tracking-tight leading-[1.15] max-w-4xl mx-auto mb-5 sm:mb-6 text-balance">
+            Scale Faster with Reliable{' '}
             <span className="text-[#0EA5E9] font-bold">
-              Fast Website, Google Maps SEO &amp; Export-Import Consulting
+              Digital, Web &amp; Export-Import Solutions
             </span>
           </h1>
 
-          {/* Subtitle Description (Inter 16px Desktop / 15px Mobile, Regular 400, 1.60 line height, #CBD5E1) */}
-          <p className="font-sans font-normal text-[15px] sm:text-[16px] text-[#CBD5E1] max-w-2xl mx-auto leading-[1.60] mb-4 sm:mb-5">
-            We help Indian clinics, real estate builders, factories, and retail brands attract genuine buyers online. See a working demo of your website in 2 days and go live within 5–6 business days—with transparent pricing and zero agency jargon.
+          {/* Subtitle Description (Enlarged & Balanced) */}
+          <p className="font-sans font-normal text-[16px] sm:text-[18px] md:text-[19px] text-[#CBD5E1] max-w-2xl mx-auto leading-[1.60] mb-5 sm:mb-6 text-balance">
+            Fast websites, branding, Local SEO, E-Commerce &amp; EXIM consulting—built for speed, reliability, and daily customer inquiries.
           </p>
         </div>
 
         {/* Dual Center CTA Buttons: Full-width stacked on mobile, side-by-side on desktop */}
         <div className="w-full max-w-md sm:max-w-none mx-auto flex flex-col sm:flex-row items-stretch sm:items-center justify-center gap-3 sm:gap-4 relative z-20 mt-4 sm:mt-6 md:mt-8">
 
-          {/* Primary CTA Button: Book Free 15-Min Strategy Call → */}
+          {/* Primary CTA Button: Send Enquiry → */}
           <button
             onClick={onOpenConsultation}
             className="w-full sm:w-auto justify-center px-6 sm:px-7 py-3.5 min-h-[48px] rounded-full bg-gradient-to-r from-sky-400 via-cyan-300 to-sky-500 hover:from-sky-300 hover:via-cyan-200 hover:to-sky-400 text-slate-950 font-sans font-semibold text-[15px] transition-all duration-300 flex items-center gap-2 cursor-pointer shadow-lg shadow-sky-500/25 hover:shadow-sky-500/40 hover:scale-[1.02] active:scale-[0.99]"
           >
-            <span>Book Free 15-Min Strategy Call</span>
+            <span>Send Enquiry</span>
             <ArrowRight className="w-4 h-4 text-slate-950 stroke-[2.5] shrink-0" />
           </button>
 
@@ -194,26 +194,26 @@ const Hero = ({ onOpenConsultation }) => {
           </a>
         </div>
 
-        {/* 3 Trust Badges Below Buttons (Inter 15px/14px Medium 500, Cyan Checkmarks) */}
-        <div className="flex flex-wrap items-center justify-center gap-4 sm:gap-6 pt-4 sm:pt-5 text-slate-300 font-sans font-medium text-[13px] sm:text-[14px] leading-[1.50] relative z-20">
+        {/* 3 Trust Badges Below Buttons */}
+        <div className="flex flex-wrap items-center justify-center gap-4 sm:gap-6 pt-5 sm:pt-6 text-slate-200 font-sans font-medium text-[14px] sm:text-[15px] leading-[1.50] relative z-20">
           <div className="flex items-center gap-1.5">
             <span className="text-[#0EA5E9] font-bold">✓</span>
-            <span>Live Website Demo in 2 Days</span>
+            <span>Fast 2-Day Delivery</span>
           </div>
           <div className="flex items-center gap-1.5">
             <span className="text-[#0EA5E9] font-bold">✓</span>
-            <span>Direct WhatsApp Lead Alerts</span>
+            <span>100% Reliable Execution</span>
           </div>
           <div className="flex items-center gap-1.5">
             <span className="text-[#0EA5E9] font-bold">✓</span>
-            <span>Transparent Pricing from ₹14,999 & GST Invoice</span>
+            <span>Unbeatable Low Pricing &amp; GST Invoice</span>
           </div>
         </div>
 
       </div>
 
-      {/* Verified Performance Stats Indicators (Enlarged & Animated Count-Up) */}
-      <div className="w-full max-w-4xl mx-auto px-4 sm:px-6 relative z-10 text-center pt-4 sm:pt-6 pb-3">
+      {/* Verified Performance Stats Indicators (Appears on scroll below the 100vh Hero) */}
+      <div className="w-full max-w-4xl mx-auto px-4 sm:px-6 relative z-10 text-center pt-4 sm:pt-6 pb-10 sm:pb-14">
         <div className="inline-flex flex-wrap items-center justify-center gap-3 sm:gap-8 px-5 sm:px-9 py-3 sm:py-4 rounded-2xl sm:rounded-full bg-white/[0.07] hover:bg-white/[0.1] backdrop-blur-md border border-white/20 shadow-2xl transition-all duration-300">
 
           {/* Stat 1 */}

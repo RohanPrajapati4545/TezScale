@@ -22,9 +22,9 @@ import AnimatedContent from './AnimatedContent';
 const steps = [
   {
     step: '01',
-    title: 'Free Audit & Growth Plan',
-    desc: 'We review your current website, Google Maps profile, and top local competitors to find where you are losing leads.',
-    milestone: 'Day 1 • Free Audit',
+    title: 'Enquiry & Growth Plan',
+    desc: 'We review your current website, Google Maps profile, and business goals to prepare a tailored action roadmap.',
+    milestone: 'Day 1 • Requirement Review',
     icon: <Compass className="w-5 h-5 text-blue-600" />,
   },
   {

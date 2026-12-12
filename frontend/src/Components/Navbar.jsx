@@ -331,14 +331,14 @@ const Navbar = ({ onOpenConsultation }) => {
             </Link>
           </nav>
 
-          {/* Right Action Button: Get Free Audit */}
+          {/* Right Action Button: Send Enquiry */}
           <div className="hidden md:flex items-center gap-3">
             <button
               onClick={onOpenConsultation}
               className="px-5 py-2.5 min-h-[44px] rounded-full border border-sky-400/50 hover:border-sky-300 bg-sky-500/15 hover:bg-sky-500/25 backdrop-blur-md text-white hover:text-sky-200 font-semibold text-xs sm:text-[15px] transition-all duration-300 flex items-center gap-2 cursor-pointer hover:scale-[1.02] shadow-sm font-sans"
             >
               <Send className="w-3.5 h-3.5 text-sky-400" />
-              <span>Get Free Audit</span>
+              <span>Send Enquiry</span>
             </button>
           </div>
 
@@ -404,7 +404,7 @@ const Navbar = ({ onOpenConsultation }) => {
               className="w-full py-3 min-h-[44px] rounded-full bg-[#00A3E0] text-white font-bold text-sm shadow-md shadow-[#00A3E0]/20 flex items-center justify-center gap-2 cursor-pointer font-sans"
             >
               <Send className="w-4 h-4" />
-              <span>Get Free Audit</span>
+              <span>Send Enquiry</span>
             </button>
           </div>
         </div>
