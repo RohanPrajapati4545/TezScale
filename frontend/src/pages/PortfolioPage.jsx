@@ -5,6 +5,7 @@ import Footer from '../Components/Footer';
 import ConsultationModal from '../Components/ConsultationModal';
 import AnimatedCounter from '../Components/AnimatedCounter';
 import AnimatedContent from '../Components/AnimatedContent';
+import StarBorder from '../Components/StarBorder';
 import {
   BarChart3,
   Users,
@@ -569,6 +570,7 @@ const PortfolioPage = () => {
 
         {/* Bottom CTA Banner */}
         <section className="py-16 bg-slate-900 text-white">
+          <AnimatedContent distance={55} direction="vertical" duration={0.75} ease="power3.out" blur={3} threshold={0.1}>
           <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 text-center space-y-5">
             <h2 className="text-3xl sm:text-4xl font-black tracking-tight">
               Ready to Be Our Next Success Story?
@@ -576,14 +578,22 @@ const PortfolioPage = () => {
             <p className="text-slate-400 text-sm max-w-xl mx-auto">
               Get an audited growth roadmap tailored specifically for your target customer demographic.
             </p>
-            <button
+            <StarBorder
               onClick={() => setModalOpen(true)}
-              className="inline-flex items-center gap-2 bg-blue-600 hover:bg-blue-700 text-white px-8 py-3.5 rounded-full font-bold text-sm shadow-xl shadow-blue-600/30 transition-all hover:scale-105 cursor-pointer"
+              color="#7dd3fc"
+              trailColor="#ffffff"
+              backgroundColor="#2563eb"
+              textColor="#ffffff"
+              borderColor="rgba(147,197,253,0.35)"
+              radius={9999}
+              duration={4}
+              className="inline-flex items-center gap-2 hover:bg-blue-700 px-8 py-3.5 font-bold text-sm shadow-xl shadow-blue-600/30 transition-all hover:scale-105"
             >
               <span>Schedule Strategy Call</span>
               <ArrowRight className="w-4 h-4" />
-            </button>
+            </StarBorder>
           </div>
+          </AnimatedContent>
         </section>
       </main>
 

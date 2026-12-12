@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom';
 import { Phone, Mail, MapPin, Send, MessageCircle, Clock, Check, Linkedin, Instagram, Youtube } from 'lucide-react';
 import { useContent } from '../context/ContentContext';
 import FloatingSpeedDial from './FloatingSpeedDial';
+import AnimatedContent from './AnimatedContent';
 import tezscaleLogo from '../assets/tezscale-logo.png';
 
 const renderBrandName = (name) => {
@@ -56,6 +57,7 @@ const Footer = ({ onOpenConsultation }) => {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         
         {/* Main Footer Columns */}
+        <AnimatedContent distance={45} direction="vertical" duration={0.7} ease="power3.out" threshold={0.05}>
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-10 pb-12 border-b border-slate-800/80 text-left">
           
           {/* Col 1: Branding & Social (4 cols) */}
@@ -228,6 +230,7 @@ const Footer = ({ onOpenConsultation }) => {
           </div>
 
         </div>
+        </AnimatedContent>
 
         {/* Bottom Legal Bar - Real crawlable routes with 48px tap target */}
         <div className="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-300 font-medium">

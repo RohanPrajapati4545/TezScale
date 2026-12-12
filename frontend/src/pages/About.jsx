@@ -7,6 +7,7 @@ import ConsultationModal from '../Components/ConsultationModal';
 import { isAuditOrBot } from '../utils/auditHelper';
 import AnimatedCounter from '../Components/AnimatedCounter';
 import AnimatedContent from '../Components/AnimatedContent';
+import StarBorder from '../Components/StarBorder';
 import {
   ShieldCheck,
   Target,
@@ -426,19 +427,35 @@ const About = () => {
 
             {/* CTA Buttons: ALWAYS visible and interactive */}
             <div className="flex flex-col sm:flex-row items-center justify-center gap-4 pt-4 relative z-20">
-              <button
+              <StarBorder
                 onClick={() => setModalOpen(true)}
-                className="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-gradient-to-r from-blue-600 to-cyan-500 hover:from-blue-500 hover:to-cyan-400 text-white px-8 py-4 rounded-full font-bold text-sm shadow-xl shadow-blue-500/25 transition-all hover:scale-105 cursor-pointer"
+                color="#ffffff"
+                trailColor="#38bdf8"
+                backgroundColor="transparent"
+                textColor="#ffffff"
+                borderColor="rgba(56,189,248,0.45)"
+                radius={9999}
+                duration={3.5}
+                sparkle
+                className="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-gradient-to-r from-blue-600 to-cyan-500 hover:from-blue-500 hover:to-cyan-400 px-8 py-4 font-bold text-sm shadow-xl shadow-blue-500/25 transition-all hover:scale-105"
               >
                 <span>Send Project Enquiry</span>
                 <ArrowRight className="w-4 h-4" />
-              </button>
-              <Link
+              </StarBorder>
+              <StarBorder
+                as={Link}
                 to="/services"
-                className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-8 py-4 rounded-full font-bold text-sm bg-slate-900/80 hover:bg-slate-800 text-white border border-slate-700/80 backdrop-blur-md transition-all hover:border-slate-600"
+                color="#38bdf8"
+                trailColor="#ffffff"
+                backgroundColor="rgba(15,23,42,0.8)"
+                textColor="#ffffff"
+                borderColor="rgba(51,65,85,0.8)"
+                radius={9999}
+                duration={4.2}
+                className="w-full sm:w-auto inline-flex items-center justify-center gap-2 hover:bg-slate-800 px-8 py-4 font-bold text-sm backdrop-blur-md transition-all"
               >
                 <span>Explore Capabilities</span>
-              </Link>
+              </StarBorder>
             </div>
 
             {/* Trust Metrics Bar */}
@@ -789,13 +806,20 @@ const About = () => {
                 </div>
 
                 <div className="pt-4">
-                  <button
+                  <StarBorder
                     onClick={() => setModalOpen(true)}
-                    className="inline-flex items-center gap-2 bg-blue-600 hover:bg-blue-700 text-white px-7 py-3 rounded-full text-sm font-bold shadow-lg shadow-blue-600/30 transition-all hover:scale-102 cursor-pointer"
+                    color="#7dd3fc"
+                    trailColor="#ffffff"
+                    backgroundColor="#2563eb"
+                    textColor="#ffffff"
+                    borderColor="rgba(147,197,253,0.35)"
+                    radius={9999}
+                    duration={4}
+                    className="inline-flex items-center gap-2 hover:bg-blue-700 px-7 py-3 text-sm font-bold shadow-lg shadow-blue-600/30 transition-all hover:scale-102"
                   >
                     <span>Send Project Enquiry</span>
                     <ArrowRight className="w-4 h-4" />
-                  </button>
+                  </StarBorder>
                 </div>
               </div>
 
@@ -897,13 +921,21 @@ const About = () => {
             <p className="text-blue-100 text-base max-w-xl mx-auto">
               Schedule your free 30-minute growth strategy session with our senior digital consultants today.
             </p>
-            <button
+            <StarBorder
               onClick={() => setModalOpen(true)}
-              className="inline-flex items-center gap-2 bg-white text-blue-700 hover:bg-slate-100 px-8 py-3.5 rounded-full font-bold text-sm shadow-xl transition-all hover:scale-105 cursor-pointer"
+              theme="light"
+              color="#38bdf8"
+              trailColor="#2563eb"
+              backgroundColor="#ffffff"
+              textColor="#1d4ed8"
+              borderColor="rgba(255,255,255,0.5)"
+              radius={9999}
+              duration={4}
+              className="inline-flex items-center gap-2 hover:bg-slate-100 px-8 py-3.5 font-bold text-sm shadow-xl transition-all hover:scale-105"
             >
               <span>Get a Free Strategy Consultation</span>
               <ArrowRight className="w-4 h-4" />
-            </button>
+            </StarBorder>
           </div>
         </section>
       </main>

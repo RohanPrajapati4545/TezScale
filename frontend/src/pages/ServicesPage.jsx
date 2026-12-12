@@ -6,6 +6,7 @@ import Footer from '../Components/Footer';
 import ConsultationModal from '../Components/ConsultationModal';
 import { isAuditOrBot } from '../utils/auditHelper';
 import AnimatedContent from '../Components/AnimatedContent';
+import StarBorder from '../Components/StarBorder';
 import {
   Code2,
   Palette,
@@ -254,23 +255,37 @@ const ServicesPage = () => {
 
             {/* Action Buttons: PERMANENTLY VISIBLE, NEVER HIDDEN */}
             <div className="pt-2 flex flex-wrap items-center justify-center gap-4 relative z-20 mt-3 sm:mt-5">
-              <button
+              <StarBorder
                 onClick={() => setModalOpen(true)}
-                className="inline-flex items-center gap-2 bg-[#00A3E0] hover:bg-[#008bc0] text-white px-7 py-3.5 rounded-full text-xs sm:text-sm font-bold shadow-lg shadow-[#00A3E0]/35 transition-all duration-300 hover:scale-[1.02] cursor-pointer"
+                color="#ffffff"
+                trailColor="#38bdf8"
+                backgroundColor="#00A3E0"
+                textColor="#ffffff"
+                borderColor="rgba(255,255,255,0.28)"
+                radius={9999}
+                duration={3.8}
+                className="inline-flex items-center gap-2 hover:bg-[#008bc0] px-7 py-3.5 text-xs sm:text-sm font-bold shadow-lg shadow-[#00A3E0]/35 transition-all duration-300 hover:scale-[1.02]"
               >
                 <span>Book a Strategy Call</span>
                 <ArrowRight className="w-4 h-4" />
-              </button>
+              </StarBorder>
 
-              <button
+              <StarBorder
                 onClick={() => setVideoModalOpen(true)}
-                className="px-5 py-3 rounded-full bg-white/10 hover:bg-white/20 backdrop-blur-md border border-white/20 text-white font-bold text-xs sm:text-sm transition-all flex items-center gap-2.5 cursor-pointer group shadow-xs"
+                color="#38bdf8"
+                trailColor="#ffffff"
+                backgroundColor="rgba(255,255,255,0.1)"
+                textColor="#ffffff"
+                borderColor="rgba(255,255,255,0.2)"
+                radius={9999}
+                duration={4.2}
+                className="px-5 py-3 hover:bg-white/20 backdrop-blur-md font-bold text-xs sm:text-sm transition-all flex items-center gap-2.5 group shadow-xs"
               >
                 <div className="w-7 h-7 rounded-full bg-[#00A3E0] flex items-center justify-center text-white group-hover:scale-110 transition-transform">
                   <Play className="w-3.5 h-3.5 fill-current ml-0.5 text-white" />
                 </div>
                 <span>Watch Showreel</span>
-              </button>
+              </StarBorder>
             </div>
 
             {/* Key Deliverable Highlights Pill Row: Smoothly hides with content */}
@@ -405,13 +420,20 @@ const ServicesPage = () => {
                   </p>
                 </div>
 
-                <button
+                <StarBorder
                   onClick={() => setModalOpen(true)}
-                  className="inline-flex items-center gap-2 bg-blue-600 hover:bg-blue-500 text-white px-7 py-3.5 rounded-full text-sm font-bold shadow-lg transition-all hover:scale-105 cursor-pointer whitespace-nowrap self-start lg:self-auto"
+                  color="#ffffff"
+                  trailColor="#38bdf8"
+                  backgroundColor="#2563eb"
+                  textColor="#ffffff"
+                  borderColor="rgba(147,197,253,0.35)"
+                  radius={9999}
+                  duration={4}
+                  className="inline-flex items-center gap-2 hover:bg-blue-500 px-7 py-3.5 text-sm font-bold shadow-lg transition-all hover:scale-105 whitespace-nowrap self-start lg:self-auto"
                 >
                   <span>Get Sector Strategy</span>
                   <ArrowRight className="w-4 h-4" />
-                </button>
+                </StarBorder>
               </div>
             </AnimatedContent>
           </div>

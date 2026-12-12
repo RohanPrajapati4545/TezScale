@@ -55,6 +55,7 @@ import {
 } from 'lucide-react';
 import { useContent, defaultSiteContent } from '../context/ContentContext';
 import apiFetch, { resolveMediaUrl } from '../api/apiClient';
+import BranchedMenu from '../Components/BranchedMenu';
 
 /**
  * Clean & Simple Media Upload Component (NO URL input box)
@@ -1522,15 +1523,51 @@ const Admin = ({ onLogout }) => {
         </div>
 
         {/* Sidebar Nav Tabs: ONLY THIS CONTAINER SCROLLS INTERNALLY IF TABS EXCEED HEIGHT */}
-        <div className="p-3 space-y-5 overflow-y-auto flex-1 no-scrollbar select-none">
-          {navGroups.map((group, gIdx) => (
-            <div key={gIdx} className="space-y-1">
-              {!sidebarCollapsed && (
-                <div className="px-3 text-[11px] font-extrabold text-slate-400 uppercase tracking-wider mb-2">
-                  {group.group}
-                </div>
-              )}
-              {group.items.map((item) => {
+        <div className="p-3 overflow-y-auto flex-1 no-scrollbar select-none">
+          {!sidebarCollapsed ? (
+            <BranchedMenu
+              items={navGroups.map((group) => ({
+                label: group.group,
+                children: group.items.map((item) => {
+                  const Icon = item.icon;
+                  const isActive = activeTab === item.id;
+                  return {
+                    value: item.id,
+                    label: item.label,
+                    icon: <Icon className="w-4 h-4 shrink-0" />,
+                    badge: item.badge,
+                    badgeClassName:
+                      item.id === 'leads'
+                        ? 'ml-auto text-[10px] font-bold px-2 py-0.5 rounded-full bg-rose-500 text-white shrink-0'
+                        : isActive
+                          ? 'ml-auto text-[10px] font-bold px-2 py-0.5 rounded-full bg-[#00A3E0] text-white shrink-0'
+                          : 'ml-auto text-[10px] font-bold px-2 py-0.5 rounded-full bg-slate-200 text-slate-700 shrink-0',
+                  };
+                }),
+              }))}
+              defaultOpen={[0, 1]}
+              value={activeTab}
+              onSelect={(val) => {
+                setActiveTab(val);
+                setMobileMenuOpen(false);
+              }}
+              color="#334155"
+              accentColor="#00A3E0"
+              lineColor="#cbd5e1"
+              width={232}
+              rowHeight={38}
+              indent={36}
+              trunk={12}
+              radius={10}
+              lineWidth={1.6}
+              fontSize={13}
+              drawDuration={400}
+              foldDuration={300}
+              className="w-full"
+            />
+          ) : (
+            <div className="space-y-1.5">
+              {navGroups.flatMap((group) => group.items).map((item) => {
                 const Icon = item.icon;
                 const isActive = activeTab === item.id;
                 return (
@@ -1540,37 +1577,18 @@ const Admin = ({ onLogout }) => {
                       setActiveTab(item.id);
                       setMobileMenuOpen(false);
                     }}
-                    title={sidebarCollapsed ? item.label : undefined}
-                    className={`w-full flex items-center justify-between px-3 py-2.5 rounded-xl text-xs font-bold transition-all duration-200 cursor-pointer ${isActive
+                    title={item.label}
+                    className={`w-full flex items-center justify-center py-2.5 rounded-xl transition-all duration-200 cursor-pointer ${isActive
                       ? 'bg-[#e0f4ff] text-[#007ba8] shadow-xs border-l-4 border-[#00A3E0]'
                       : 'text-slate-600 hover:bg-slate-100/80 hover:text-slate-900'
-                      } ${sidebarCollapsed ? 'justify-center px-0' : ''}`}
+                      }`}
                   >
-                    <div className="flex items-center gap-3">
-                      <Icon
-                        className={`w-4 h-4 shrink-0 ${isActive ? 'text-[#00A3E0]' : 'text-slate-500'
-                          }`}
-                      />
-                      {!sidebarCollapsed && <span>{item.label}</span>}
-                    </div>
-
-                    {!sidebarCollapsed && item.badge !== undefined && item.badge > 0 && (
-                      <span
-                        className={`text-[10px] font-bold px-2 py-0.5 rounded-full ${item.id === 'leads'
-                          ? 'bg-rose-500 text-white'
-                          : isActive
-                            ? 'bg-[#00A3E0] text-white'
-                            : 'bg-slate-200 text-slate-700'
-                          }`}
-                      >
-                        {item.badge}
-                      </span>
-                    )}
+                    <Icon className={`w-4 h-4 shrink-0 ${isActive ? 'text-[#00A3E0]' : 'text-slate-500'}`} />
                   </button>
                 );
               })}
             </div>
-          ))}
+          )}
         </div>
 
         {/* Sidebar Bottom Profile (Fixed Bottom of Sidebar) */}
@@ -2015,46 +2033,47 @@ const Admin = ({ onLogout }) => {
             {/* TAB: LEADS & INQUIRIES */}
             {/* ========================================================= */}
             {activeTab === 'leads' && (
-              <div className="space-y-6 text-left">
+              <div className="space-y-8 text-left">
                 <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
                   <div>
-                    <h2 className="text-2xl font-black text-slate-900">Landing Enquiries</h2>
-                    <p className="text-xs text-slate-500">
+                    <h1 className="text-3xl font-black text-slate-900 tracking-tight">Landing Enquiries</h1>
+                    <p className="text-xs text-slate-400 mt-1">
                       Real-time B2B and consumer leads submitted through consultation forms.
                     </p>
                   </div>
                   <div className="flex items-center gap-2">
                     <button
                       onClick={fetchLeads}
-                      className="p-2 bg-white border border-slate-200 text-slate-600 rounded-xl hover:bg-slate-50 transition-colors cursor-pointer"
+                      className="inline-flex items-center gap-2 px-3.5 py-2 bg-white border border-slate-200 text-slate-700 rounded-xl text-xs font-bold hover:bg-slate-50 transition-colors cursor-pointer shadow-2xs"
                       title="Refresh Leads"
                     >
-                      <RefreshCw className={`w-4 h-4 ${leadsLoading ? 'animate-spin' : ''}`} />
+                      <RefreshCw className={`w-3.5 h-3.5 ${leadsLoading ? 'animate-spin' : ''}`} />
+                      <span>Refresh</span>
                     </button>
                   </div>
                 </div>
 
-                {/* Status Stats */}
-                <div className="grid grid-cols-2 sm:grid-cols-4 gap-4">
-                  <div className="bg-white p-4 rounded-2xl border border-slate-200 shadow-2xs">
-                    <span className="text-[11px] font-bold text-slate-400 uppercase">Total</span>
-                    <div className="text-2xl font-black text-slate-900">{leads.length}</div>
+                {/* Dashboard-style Metric Strip */}
+                <div className="grid grid-cols-2 sm:grid-cols-4 gap-6 pt-2 pb-4 border-b border-slate-200/80">
+                  <div className="space-y-1">
+                    <div className="text-xs font-bold text-slate-400">Total Enquiries</div>
+                    <div className="text-2xl sm:text-3xl font-black text-slate-900">{leads.length}</div>
                   </div>
-                  <div className="bg-white p-4 rounded-2xl border border-blue-100 shadow-2xs">
-                    <span className="text-[11px] font-bold text-blue-500 uppercase">New</span>
-                    <div className="text-2xl font-black text-blue-600">
+                  <div className="space-y-1">
+                    <div className="text-xs font-bold text-slate-400">New Leads</div>
+                    <div className="text-2xl sm:text-3xl font-black text-[#00A3E0]">
                       {leads.filter((l) => l.status === 'New').length}
                     </div>
                   </div>
-                  <div className="bg-white p-4 rounded-2xl border border-amber-100 shadow-2xs">
-                    <span className="text-[11px] font-bold text-amber-500 uppercase">In Progress</span>
-                    <div className="text-2xl font-black text-amber-600">
+                  <div className="space-y-1">
+                    <div className="text-xs font-bold text-slate-400">In Progress</div>
+                    <div className="text-2xl sm:text-3xl font-black text-amber-600">
                       {leads.filter((l) => l.status === 'In Progress').length}
                     </div>
                   </div>
-                  <div className="bg-white p-4 rounded-2xl border border-emerald-100 shadow-2xs">
-                    <span className="text-[11px] font-bold text-emerald-500 uppercase">Converted</span>
-                    <div className="text-2xl font-black text-emerald-600">
+                  <div className="space-y-1">
+                    <div className="text-xs font-bold text-slate-400">Converted Clients</div>
+                    <div className="text-2xl sm:text-3xl font-black text-emerald-600">
                       {leads.filter((l) => l.status === 'Converted').length}
                     </div>
                   </div>
@@ -2174,18 +2193,15 @@ const Admin = ({ onLogout }) => {
             {/* TAB: TESTIMONIALS */}
             {/* ========================================================= */}
             {activeTab === 'testimonials' && (
-              <div className="bg-white rounded-3xl p-6 sm:p-8 border border-slate-200 shadow-sm space-y-6 text-left">
-                <div className="flex flex-col sm:flex-row sm:items-center justify-between pb-4 border-b border-slate-100 gap-4">
+              <div className="space-y-8 text-left">
+                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
                   <div>
-                    <h2 className="text-2xl font-black text-slate-900 flex items-center gap-2">
-                      <MessageSquare className="w-6 h-6 text-[#00A3E0]" />
-                      <span>Client Testimonials ("What Our Clients Say")</span>
-                    </h2>
-                    <p className="text-xs text-slate-500 mt-1">
-                      Click "+ Add Review" to open the creation popup modal with clean device photo upload.
+                    <h1 className="text-3xl font-black text-slate-900 tracking-tight">What Clients Say</h1>
+                    <p className="text-xs text-slate-400 mt-1">
+                      Manage verified client reviews, photos, and section headings shown on Home &amp; Testimonials.
                     </p>
                   </div>
-                  <div className="flex items-center gap-2">
+                  <div className="flex flex-wrap items-center gap-2">
                     <button
                       onClick={async () => {
                         const updated = {
@@ -2195,31 +2211,57 @@ const Admin = ({ onLogout }) => {
                         setFormData(updated);
                         await updateContent(updated);
                       }}
-                      className="inline-flex items-center gap-1.5 px-3 py-2 bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-xs rounded-xl cursor-pointer"
+                      className="inline-flex items-center gap-1.5 px-3.5 py-2 bg-white border border-slate-200 hover:bg-slate-50 text-slate-700 font-bold text-xs rounded-xl cursor-pointer shadow-2xs"
                       title="Reload default 3 verified testimonials"
                     >
                       <RotateCcw className="w-3.5 h-3.5" />
-                      <span>Restore 3 Defaults</span>
+                      <span>Restore Defaults</span>
                     </button>
 
                     <button
                       onClick={openCreateReviewModal}
-                      className="inline-flex items-center gap-1.5 px-3.5 py-2 bg-[#00A3E0] hover:bg-[#008bc0] text-white font-bold text-xs rounded-xl shadow-md shadow-[#00A3E0]/20 cursor-pointer"
+                      className="inline-flex items-center gap-1.5 px-3.5 py-2 bg-[#00A3E0] hover:bg-[#008bc0] text-white font-bold text-xs rounded-xl shadow-xs cursor-pointer"
                     >
                       <Plus className="w-4 h-4" />
-                      <span>+ Add Review (Modal)</span>
+                      <span>Add Review</span>
                     </button>
 
                     <button
                       onClick={handleSaveContent}
                       disabled={isSaving}
-                      className="inline-flex items-center gap-2 px-5 py-2 bg-[#007ba8] hover:bg-[#006a92] text-white font-bold text-xs rounded-xl shadow-md transition-all cursor-pointer"
+                      className="inline-flex items-center gap-2 px-4 py-2 bg-[#007ba8] hover:bg-[#006a92] text-white font-bold text-xs rounded-xl shadow-xs transition-all cursor-pointer"
                     >
                       <Save className="w-4 h-4" />
                       <span>{isSaving ? 'Saving...' : 'Save'}</span>
                     </button>
                   </div>
                 </div>
+
+                {/* Dashboard-style Metric Strip */}
+                <div className="grid grid-cols-2 sm:grid-cols-4 gap-6 pt-2 pb-4 border-b border-slate-200/80">
+                  <div className="space-y-1">
+                    <div className="text-xs font-bold text-slate-400">Published Reviews</div>
+                    <div className="text-2xl sm:text-3xl font-black text-slate-900">
+                      {formData?.testimonials?.length || 0}
+                    </div>
+                  </div>
+                  <div className="space-y-1">
+                    <div className="text-xs font-bold text-slate-400">Average Rating</div>
+                    <div className="text-2xl sm:text-3xl font-black text-[#00A3E0]">5.0 ★</div>
+                  </div>
+                  <div className="space-y-1">
+                    <div className="text-xs font-bold text-slate-400">Section Placement</div>
+                    <div className="text-2xl sm:text-3xl font-black text-emerald-600">Home &amp; Page</div>
+                  </div>
+                  <div className="space-y-1">
+                    <div className="text-xs font-bold text-slate-400">Badge Label</div>
+                    <div className="text-sm sm:text-base font-extrabold text-slate-800 truncate pt-1">
+                      {formData?.testimonialsHeader?.badge || 'Client Success Stories'}
+                    </div>
+                  </div>
+                </div>
+
+                <div className="bg-white rounded-3xl p-6 sm:p-7 border border-slate-200/90 shadow-2xs space-y-6">
 
                 {/* Section Header Controls */}
                 <div className="bg-slate-50/70 p-5 rounded-2xl border border-slate-200 space-y-4">
@@ -2380,6 +2422,7 @@ const Admin = ({ onLogout }) => {
                     </div>
                   ))}
                 </div>
+                </div>
               </div>
             )}
 
@@ -2387,26 +2430,53 @@ const Admin = ({ onLogout }) => {
             {/* TAB: HERO & STATS */}
             {/* ========================================================= */}
             {activeTab === 'hero' && (
-              <div className="bg-white rounded-3xl p-6 sm:p-8 border border-slate-200 shadow-sm space-y-6 text-left">
-                <div className="flex items-center justify-between pb-4 border-b border-slate-100">
+              <div className="space-y-8 text-left">
+                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
                   <div>
-                    <h2 className="text-2xl font-black text-slate-900 flex items-center gap-2">
-                      <Sparkles className="w-6 h-6 text-[#00A3E0]" />
-                      <span>Hero Section & Visual Media Controls</span>
-                    </h2>
-                    <p className="text-xs text-slate-500 mt-1">
-                      Upload background video, poster photo, modal video, and update 3 live floating stats.
+                    <h1 className="text-3xl font-black text-slate-900 tracking-tight">Hero Section &amp; Media</h1>
+                    <p className="text-xs text-slate-400 mt-1">
+                      Control hero headline, background video, poster image, and live homepage metrics.
                     </p>
                   </div>
                   <button
                     onClick={handleSaveContent}
                     disabled={isSaving}
-                    className="inline-flex items-center gap-2 px-5 py-2.5 bg-[#00A3E0] hover:bg-[#008bc0] text-white font-bold text-xs rounded-xl shadow-md shadow-[#00A3E0]/20 transition-all cursor-pointer"
+                    className="inline-flex items-center gap-2 px-5 py-2.5 bg-[#00A3E0] hover:bg-[#008bc0] text-white font-bold text-xs rounded-xl shadow-xs transition-all cursor-pointer"
                   >
                     <Save className="w-4 h-4" />
                     <span>{isSaving ? 'Saving...' : 'Save Changes'}</span>
                   </button>
                 </div>
+
+                {/* Dashboard-style Metric Strip */}
+                <div className="grid grid-cols-2 sm:grid-cols-4 gap-6 pt-2 pb-4 border-b border-slate-200/80">
+                  <div className="space-y-1">
+                    <div className="text-xs font-bold text-slate-400">Primary CTA</div>
+                    <div className="text-xl sm:text-2xl font-black text-slate-900 truncate">
+                      {formData?.hero?.primaryCta || 'Send Enquiry'}
+                    </div>
+                  </div>
+                  <div className="space-y-1">
+                    <div className="text-xs font-bold text-slate-400">{formData?.hero?.stat1Label || 'Clients Scaled'}</div>
+                    <div className="text-2xl sm:text-3xl font-black text-[#00A3E0]">
+                      {formData?.hero?.stat1Value ?? '0'}
+                    </div>
+                  </div>
+                  <div className="space-y-1">
+                    <div className="text-xs font-bold text-slate-400">{formData?.hero?.stat2Label || 'Avg ROAS Growth'}</div>
+                    <div className="text-2xl sm:text-3xl font-black text-emerald-600">
+                      {formData?.hero?.stat2Value ?? '0%'}
+                    </div>
+                  </div>
+                  <div className="space-y-1">
+                    <div className="text-xs font-bold text-slate-400">Hero Media</div>
+                    <div className="text-xl sm:text-2xl font-black text-slate-900">
+                      {formData?.hero?.videoUrl ? 'Video Active' : 'Default BG'}
+                    </div>
+                  </div>
+                </div>
+
+                <div className="bg-white rounded-3xl p-6 sm:p-7 border border-slate-200/90 shadow-2xs space-y-6">
 
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                   <div>
@@ -2620,6 +2690,7 @@ const Admin = ({ onLogout }) => {
                     </div>
                   </div>
                 </div>
+                </div>
               </div>
             )}
 
@@ -2627,18 +2698,15 @@ const Admin = ({ onLogout }) => {
             {/* TAB: TEAM MEMBERS */}
             {/* ========================================================= */}
             {activeTab === 'team' && (
-              <div className="bg-white rounded-3xl p-6 sm:p-8 border border-slate-200 shadow-sm space-y-6 text-left">
-                <div className="flex flex-col sm:flex-row sm:items-center justify-between pb-4 border-b border-slate-100 gap-4">
+              <div className="space-y-8 text-left">
+                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
                   <div>
-                    <h2 className="text-2xl font-black text-slate-900 flex items-center gap-2">
-                      <UserCheck className="w-6 h-6 text-[#00A3E0]" />
-                      <span>Growth Architects & Team Members</span>
-                    </h2>
-                    <p className="text-xs text-slate-500 mt-1">
-                      Click "+ Add Member" to open the creation popup modal with photo upload and details.
+                    <h1 className="text-3xl font-black text-slate-900 tracking-tight">Team Members (About)</h1>
+                    <p className="text-xs text-slate-400 mt-1">
+                      Manage leadership, engineering, and creative profiles across About &amp; Service pages.
                     </p>
                   </div>
-                  <div className="flex items-center gap-2">
+                  <div className="flex flex-wrap items-center gap-2">
                     <button
                       onClick={async () => {
                         const updated = {
@@ -2648,7 +2716,7 @@ const Admin = ({ onLogout }) => {
                         setFormData(updated);
                         await updateContent(updated);
                       }}
-                      className="inline-flex items-center gap-1.5 px-3 py-2 bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-xs rounded-xl cursor-pointer"
+                      className="inline-flex items-center gap-1.5 px-3.5 py-2 bg-white border border-slate-200 hover:bg-slate-50 text-slate-700 font-bold text-xs rounded-xl cursor-pointer shadow-2xs"
                       title="Restore default core architects"
                     >
                       <RotateCcw className="w-3.5 h-3.5" />
@@ -2657,22 +2725,52 @@ const Admin = ({ onLogout }) => {
 
                     <button
                       onClick={openCreateMemberModal}
-                      className="inline-flex items-center gap-1.5 px-3.5 py-2 bg-[#00A3E0] hover:bg-[#008bc0] text-white font-bold text-xs rounded-xl shadow-md shadow-[#00A3E0]/20 cursor-pointer"
+                      className="inline-flex items-center gap-1.5 px-3.5 py-2 bg-[#00A3E0] hover:bg-[#008bc0] text-white font-bold text-xs rounded-xl shadow-xs cursor-pointer"
                     >
                       <Plus className="w-4 h-4" />
-                      <span>+ Add Member (Modal)</span>
+                      <span>Add Member</span>
                     </button>
 
                     <button
                       onClick={handleSaveContent}
                       disabled={isSaving}
-                      className="inline-flex items-center gap-2 px-5 py-2 bg-[#007ba8] hover:bg-[#006a92] text-white font-bold text-xs rounded-xl shadow-md transition-all cursor-pointer"
+                      className="inline-flex items-center gap-2 px-4 py-2 bg-[#007ba8] hover:bg-[#006a92] text-white font-bold text-xs rounded-xl shadow-xs transition-all cursor-pointer"
                     >
                       <Save className="w-4 h-4" />
                       <span>{isSaving ? 'Saving...' : 'Save'}</span>
                     </button>
                   </div>
                 </div>
+
+                {/* Dashboard-style Metric Strip */}
+                <div className="grid grid-cols-2 sm:grid-cols-4 gap-6 pt-2 pb-4 border-b border-slate-200/80">
+                  <div className="space-y-1">
+                    <div className="text-xs font-bold text-slate-400">Total Members</div>
+                    <div className="text-2xl sm:text-3xl font-black text-slate-900">
+                      {formData?.team?.length || 0}
+                    </div>
+                  </div>
+                  <div className="space-y-1">
+                    <div className="text-xs font-bold text-slate-400">Web &amp; AI Engineers</div>
+                    <div className="text-2xl sm:text-3xl font-black text-[#00A3E0]">
+                      {(formData?.team || []).filter((m) => m.serviceId === 'web-development').length}
+                    </div>
+                  </div>
+                  <div className="space-y-1">
+                    <div className="text-xs font-bold text-slate-400">Creative &amp; Motion</div>
+                    <div className="text-2xl sm:text-3xl font-black text-emerald-600">
+                      {(formData?.team || []).filter((m) => m.serviceId === 'graphic-design').length}
+                    </div>
+                  </div>
+                  <div className="space-y-1">
+                    <div className="text-xs font-bold text-slate-400">Strategy &amp; Growth</div>
+                    <div className="text-2xl sm:text-3xl font-black text-slate-900">
+                      {(formData?.team || []).filter((m) => !['web-development', 'graphic-design'].includes(m.serviceId)).length}
+                    </div>
+                  </div>
+                </div>
+
+                <div className="bg-white rounded-3xl p-6 sm:p-7 border border-slate-200/90 shadow-2xs">
 
                 <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
                   {(formData?.team || []).map((member, idx) => (
@@ -2768,6 +2866,7 @@ const Admin = ({ onLogout }) => {
                     </div>
                   ))}
                 </div>
+                </div>
               </div>
             )}
 
@@ -2775,18 +2874,45 @@ const Admin = ({ onLogout }) => {
             {/* TAB: ANALYTICS & PERFORMANCE */}
             {/* ========================================================= */}
             {activeTab === 'analytics' && (
-              <div className="bg-white rounded-3xl p-6 sm:p-8 border border-slate-200 shadow-sm space-y-6 text-left">
-                <div className="flex items-center justify-between pb-4 border-b border-slate-100">
+              <div className="space-y-8 text-left">
+                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
                   <div>
-                    <h2 className="text-2xl font-black text-slate-900 flex items-center gap-2">
-                      <BarChart3 className="w-6 h-6 text-[#00A3E0]" />
-                      <span>Inquiry Funnels & Analytics</span>
-                    </h2>
-                    <p className="text-xs text-slate-500 mt-1">
-                      Conversion tracking across industries and status distribution.
+                    <h1 className="text-3xl font-black text-slate-900 tracking-tight">Analytics &amp; Funnels</h1>
+                    <p className="text-xs text-slate-400 mt-1">
+                      Real-time inquiry pipeline conversion tracking and target vertical distribution.
                     </p>
                   </div>
                 </div>
+
+                {/* Dashboard-style Metric Strip */}
+                <div className="grid grid-cols-2 sm:grid-cols-4 gap-6 pt-2 pb-4 border-b border-slate-200/80">
+                  <div className="space-y-1">
+                    <div className="text-xs font-bold text-slate-400">Total Pipeline</div>
+                    <div className="text-2xl sm:text-3xl font-black text-slate-900">{leads.length}</div>
+                  </div>
+                  <div className="space-y-1">
+                    <div className="text-xs font-bold text-slate-400">Active Leads</div>
+                    <div className="text-2xl sm:text-3xl font-black text-[#00A3E0]">
+                      {leads.filter((l) => l.status === 'New' || l.status === 'In Progress').length}
+                    </div>
+                  </div>
+                  <div className="space-y-1">
+                    <div className="text-xs font-bold text-slate-400">Converted</div>
+                    <div className="text-2xl sm:text-3xl font-black text-emerald-600">
+                      {leads.filter((l) => l.status === 'Converted').length}
+                    </div>
+                  </div>
+                  <div className="space-y-1">
+                    <div className="text-xs font-bold text-slate-400">Conversion Rate</div>
+                    <div className="text-2xl sm:text-3xl font-black text-slate-900">
+                      {leads.length > 0
+                        ? `${Math.round((leads.filter((l) => l.status === 'Converted').length / leads.length) * 100)}%`
+                        : '0%'}
+                    </div>
+                  </div>
+                </div>
+
+                <div className="bg-white rounded-3xl p-6 sm:p-7 border border-slate-200/90 shadow-2xs space-y-6">
 
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                   <div className="p-5 bg-slate-50 rounded-2xl border border-slate-200 space-y-3">
@@ -2848,6 +2974,7 @@ const Admin = ({ onLogout }) => {
                       })}
                     </div>
                   </div>
+                </div>
                 </div>
               </div>
             )}

@@ -1,4 +1,5 @@
 import React from 'react';
+import AnimatedContent from './AnimatedContent';
 
 const brands = [
   {
@@ -63,6 +64,7 @@ const brands = [
 const TrustedBrands = () => {
   return (
     <section className="py-10 border-y border-slate-100 bg-white/70">
+      <AnimatedContent distance={50} direction="vertical" duration={0.7} ease="power3.out" threshold={0.1}>
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex flex-col lg:flex-row items-center justify-between gap-6">
           
@@ -83,6 +85,7 @@ const TrustedBrands = () => {
 
         </div>
       </div>
+      </AnimatedContent>
     </section>
   );
 };

@@ -2,6 +2,7 @@ import React, { useState, useEffect } from 'react';
 import { X, CheckCircle2, User, Mail, Briefcase, Loader2, Lock, ArrowRight } from 'lucide-react';
 import apiFetch from '../api/apiClient';
 import PhoneInput from './PhoneInput';
+import StarBorder from './StarBorder';
 
 const ConsultationModal = ({ isOpen, onClose }) => {
   const [isRendered, setIsRendered] = useState(false);
@@ -304,10 +305,17 @@ const ConsultationModal = ({ isOpen, onClose }) => {
               </div>
 
               {/* Submit Button */}
-              <button
+              <StarBorder
                 type="submit"
                 disabled={loading}
-                className="w-full py-3.5 bg-[#0EA5E9] hover:bg-[#0284C7] text-white font-sans font-semibold rounded-xl text-[15px] leading-none shadow-lg shadow-[#0EA5E9]/25 transition-all duration-300 flex items-center justify-center gap-2 cursor-pointer hover:scale-[1.01] active:scale-[0.99] disabled:opacity-70 min-h-[44px] mt-2"
+                color="#ffffff"
+                trailColor="#7dd3fc"
+                backgroundColor="#0EA5E9"
+                textColor="#ffffff"
+                borderColor="rgba(255,255,255,0.25)"
+                radius={12}
+                duration={3.8}
+                className="w-full py-3.5 hover:bg-[#0284C7] font-sans font-semibold text-[15px] leading-none shadow-lg shadow-[#0EA5E9]/25 transition-all duration-300 flex items-center justify-center gap-2 hover:scale-[1.01] active:scale-[0.99] min-h-[44px] mt-2"
               >
                 {loading ? (
                   <>
@@ -320,7 +328,7 @@ const ConsultationModal = ({ isOpen, onClose }) => {
                     <ArrowRight className="w-4 h-4 ml-0.5" />
                   </>
                 )}
-              </button>
+              </StarBorder>
 
               {/* Trust Footer */}
               <div className="flex items-center justify-center gap-2 text-[11px] text-slate-400 pt-1 font-sans">

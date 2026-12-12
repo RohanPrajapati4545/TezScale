@@ -8,6 +8,7 @@ import {
 } from 'lucide-react';
 import { useContent } from '../context/ContentContext';
 import AnimatedCounter from './AnimatedCounter';
+import StarBorder from './StarBorder';
 
 const Hero = ({ onOpenConsultation }) => {
   const { content } = useContent();
@@ -174,24 +175,42 @@ const Hero = ({ onOpenConsultation }) => {
         <div className="w-full max-w-md sm:max-w-none mx-auto flex flex-col sm:flex-row items-stretch sm:items-center justify-center gap-3 sm:gap-4 relative z-20 mt-4 sm:mt-6 md:mt-8">
 
           {/* Primary CTA Button: Send Enquiry → */}
-          <button
+          <StarBorder
             onClick={onOpenConsultation}
-            className="w-full sm:w-auto justify-center px-6 sm:px-7 py-3.5 min-h-[48px] rounded-full bg-gradient-to-r from-sky-400 via-cyan-300 to-sky-500 hover:from-sky-300 hover:via-cyan-200 hover:to-sky-400 text-slate-950 font-sans font-semibold text-[15px] transition-all duration-300 flex items-center gap-2 cursor-pointer shadow-lg shadow-sky-500/25 hover:shadow-sky-500/40 hover:scale-[1.02] active:scale-[0.99]"
+            color="#ffffff"
+            trailColor="#0ea5e9"
+            backgroundColor="transparent"
+            textColor="#020617"
+            borderColor="rgba(255,255,255,0.35)"
+            radius={9999}
+            duration={3.5}
+            hover="lap"
+            sparkle
+            className="w-full sm:w-auto justify-center px-6 sm:px-7 py-3.5 min-h-[48px] bg-gradient-to-r from-sky-400 via-cyan-300 to-sky-500 hover:from-sky-300 hover:via-cyan-200 hover:to-sky-400 font-sans font-semibold text-[15px] transition-all duration-300 flex items-center gap-2 shadow-lg shadow-sky-500/25 hover:shadow-sky-500/40 hover:scale-[1.02] active:scale-[0.99]"
           >
             <span>Send Enquiry</span>
             <ArrowRight className="w-4 h-4 text-slate-950 stroke-[2.5] shrink-0" />
-          </button>
+          </StarBorder>
 
           {/* Secondary CTA Button: Chat on WhatsApp */}
-          <a
+          <StarBorder
+            as="a"
             href="https://wa.me/916262778128?text=Hi%20TezScale%20team,%20I%20want%20to%20get%20more%20customer%20inquiries%20for%20my%20business."
             target="_blank"
             rel="noopener noreferrer"
-            className="w-full sm:w-auto justify-center px-6 sm:px-7 py-3.5 min-h-[48px] rounded-full bg-white/[0.08] hover:bg-white/[0.15] backdrop-blur-md border border-white/25 hover:border-white/40 text-white font-sans font-semibold text-[15px] transition-all duration-300 flex items-center gap-2 cursor-pointer shadow-sm hover:scale-[1.02] active:scale-[0.99]"
+            color="#34d399"
+            trailColor="#38bdf8"
+            backgroundColor="rgba(255, 255, 255, 0.08)"
+            textColor="#ffffff"
+            borderColor="rgba(255, 255, 255, 0.25)"
+            radius={9999}
+            duration={4}
+            hover="lap"
+            className="w-full sm:w-auto justify-center px-6 sm:px-7 py-3.5 min-h-[48px] hover:bg-white/[0.15] backdrop-blur-md font-sans font-semibold text-[15px] transition-all duration-300 flex items-center gap-2 shadow-sm hover:scale-[1.02] active:scale-[0.99]"
           >
             <MessageSquare className="w-4 h-4 text-emerald-400 shrink-0" />
             <span>Chat on WhatsApp</span>
-          </a>
+          </StarBorder>
         </div>
 
         {/* 3 Trust Badges Below Buttons */}

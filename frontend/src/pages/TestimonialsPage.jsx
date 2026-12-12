@@ -4,6 +4,7 @@ import Navbar from '../Components/Navbar';
 import Footer from '../Components/Footer';
 import ConsultationModal from '../Components/ConsultationModal';
 import AnimatedContent from '../Components/AnimatedContent';
+import StarBorder from '../Components/StarBorder';
 import {
   Star,
   Quote,
@@ -182,13 +183,13 @@ const TestimonialsPage = () => {
         {/* Brand Logos Shelf */}
         <section className="py-8 bg-slate-50 border-b border-slate-200/70">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div className="flex flex-wrap items-center justify-center gap-8 sm:gap-14 text-slate-400 font-extrabold text-sm sm:text-base tracking-wider uppercase">
+            <AnimatedContent distance={35} direction="vertical" duration={0.65} ease="power3.out" stagger={0.06} threshold={0.1} className="flex flex-wrap items-center justify-center gap-8 sm:gap-14 text-slate-400 font-extrabold text-sm sm:text-base tracking-wider uppercase">
               {brandLogos.map((brand, idx) => (
                 <span key={idx} className="hover:text-slate-600 transition-colors">
                   {brand}
                 </span>
               ))}
-            </div>
+            </AnimatedContent>
           </div>
         </section>
 
@@ -262,6 +263,7 @@ const TestimonialsPage = () => {
 
         {/* Conversion CTA Card */}
         <section className="py-16 bg-slate-50 border-t border-slate-200">
+          <AnimatedContent distance={55} direction="vertical" duration={0.75} ease="power3.out" blur={3} threshold={0.1}>
           <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
             <div className="bg-gradient-to-r from-blue-600 to-indigo-700 text-white rounded-3xl p-8 sm:p-12 shadow-xl text-center space-y-6 relative overflow-hidden">
               <div className="w-14 h-14 rounded-full bg-white/10 mx-auto flex items-center justify-center">
@@ -277,15 +279,24 @@ const TestimonialsPage = () => {
                 </p>
               </div>
 
-              <button
+              <StarBorder
                 onClick={() => setModalOpen(true)}
-                className="inline-flex items-center gap-2 bg-white text-blue-700 hover:bg-slate-100 px-8 py-3.5 rounded-full font-bold text-sm shadow-xl transition-all hover:scale-105 cursor-pointer"
+                theme="light"
+                color="#38bdf8"
+                trailColor="#2563eb"
+                backgroundColor="#ffffff"
+                textColor="#1d4ed8"
+                borderColor="rgba(255,255,255,0.5)"
+                radius={9999}
+                duration={4}
+                className="inline-flex items-center gap-2 hover:bg-slate-100 px-8 py-3.5 font-bold text-sm shadow-xl transition-all hover:scale-105"
               >
                 <span>Get a Free Strategy Consultation</span>
                 <ArrowRight className="w-4 h-4" />
-              </button>
+              </StarBorder>
             </div>
           </div>
+          </AnimatedContent>
         </section>
       </main>
 

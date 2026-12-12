@@ -1,6 +1,8 @@
 import React from 'react';
 import { Send, ArrowRight } from 'lucide-react';
 import { useContent } from '../context/ContentContext';
+import AnimatedContent from './AnimatedContent';
+import StarBorder from './StarBorder';
 
 const CtaBanner = () => {
   const { content } = useContent();
@@ -12,6 +14,7 @@ const CtaBanner = () => {
       <div className="absolute top-0 right-0 -mr-20 -mt-20 w-80 h-80 rounded-full bg-blue-500/20 blur-2xl pointer-events-none" />
       <div className="absolute bottom-0 left-0 -ml-20 -mb-20 w-80 h-80 rounded-full bg-cyan-400/20 blur-2xl pointer-events-none" />
 
+      <AnimatedContent distance={60} direction="vertical" duration={0.75} ease="power3.out" blur={4} threshold={0.1}>
       <div className="max-w-7xl mx-auto flex flex-col md:flex-row items-center justify-between gap-8 relative z-10">
         
         {/* Left Side: Icon & Headline */}
@@ -31,16 +34,26 @@ const CtaBanner = () => {
 
         {/* Right Side: CTA Button */}
         <div className="flex-shrink-0">
-          <a
+          <StarBorder
+            as="a"
             href="#lead-form"
-            className="inline-flex items-center gap-2 bg-white text-blue-800 hover:bg-blue-50 px-7 py-3.5 rounded-full text-base font-bold shadow-xl shadow-blue-950/20 transition-all hover:scale-105 active:scale-95"
+            theme="light"
+            color="#38bdf8"
+            trailColor="#2563eb"
+            backgroundColor="#ffffff"
+            textColor="#1e40af"
+            borderColor="rgba(255,255,255,0.4)"
+            radius={9999}
+            duration={4}
+            className="inline-flex items-center gap-2 hover:bg-blue-50 px-7 py-3.5 text-base font-bold shadow-xl shadow-blue-950/20 transition-all hover:scale-105 active:scale-95"
           >
             <span>{cta.buttonText || 'Get a Free Strategy Call'}</span>
             <ArrowRight className="w-4 h-4 text-blue-700" />
-          </a>
+          </StarBorder>
         </div>
 
       </div>
+      </AnimatedContent>
     </section>
   );
 };

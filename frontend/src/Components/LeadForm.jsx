@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { User, Mail, Briefcase, Layers, ArrowRight, Lock, CheckCircle2, AlertCircle, Loader2 } from 'lucide-react';
 import PhoneInput from './PhoneInput';
+import StarBorder from './StarBorder';
 import apiFetch from '../api/apiClient';
 
 const LeadForm = () => {
@@ -224,10 +225,17 @@ const LeadForm = () => {
         </div>
 
         {/* Submit Button */}
-        <button
+        <StarBorder
           type="submit"
           disabled={loading}
-          className="w-full py-3 px-4 bg-blue-600 hover:bg-blue-500 active:bg-blue-700 disabled:opacity-75 text-white font-bold rounded-xl text-sm shadow-lg shadow-blue-600/30 transition-all flex items-center justify-center gap-2 group cursor-pointer"
+          color="#7dd3fc"
+          trailColor="#ffffff"
+          backgroundColor="#2563eb"
+          textColor="#ffffff"
+          borderColor="rgba(147, 197, 253, 0.35)"
+          radius={12}
+          duration={4}
+          className="w-full py-3 px-4 hover:bg-blue-500 active:bg-blue-700 font-bold text-sm shadow-lg shadow-blue-600/30 transition-all flex items-center justify-center gap-2 group"
         >
           {loading ? (
             <>
@@ -240,7 +248,7 @@ const LeadForm = () => {
               <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
             </>
           )}
-        </button>
+        </StarBorder>
 
         {/* Privacy Note */}
         <div className="pt-1 flex items-center justify-center gap-1.5 text-[11px] text-slate-400">

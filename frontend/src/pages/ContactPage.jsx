@@ -5,6 +5,7 @@ import Footer from '../Components/Footer';
 import ConsultationModal from '../Components/ConsultationModal';
 import PhoneInput from '../Components/PhoneInput';
 import AnimatedContent from '../Components/AnimatedContent';
+import StarBorder from '../Components/StarBorder';
 import {
   Phone,
   Mail,
@@ -484,10 +485,17 @@ const ContactPage = () => {
                         ></textarea>
                       </div>
 
-                      <button
+                      <StarBorder
                         type="submit"
                         disabled={loading}
-                        className="w-full py-3 bg-blue-600 hover:bg-blue-700 active:bg-blue-800 disabled:opacity-75 text-white font-bold rounded-lg text-xs sm:text-sm shadow-md shadow-blue-600/25 transition-all duration-500 flex items-center justify-center gap-2 cursor-pointer"
+                        color="#7dd3fc"
+                        trailColor="#ffffff"
+                        backgroundColor="#2563eb"
+                        textColor="#ffffff"
+                        borderColor="rgba(147,197,253,0.35)"
+                        radius={8}
+                        duration={4}
+                        className="w-full py-3 hover:bg-blue-700 active:bg-blue-800 font-bold text-xs sm:text-sm shadow-md shadow-blue-600/25 transition-all duration-500 flex items-center justify-center gap-2"
                       >
                         {loading ? (
                           <>
@@ -500,7 +508,7 @@ const ContactPage = () => {
                             <Send className="w-4 h-4" />
                           </>
                         )}
-                      </button>
+                      </StarBorder>
                     </form>
                   )}
                 </div>
@@ -512,6 +520,7 @@ const ContactPage = () => {
 
         {/* Interactive Location: Google Maps Integration (Section 2.4 Specification) */}
         <section className="pb-20 bg-white">
+          <AnimatedContent distance={55} direction="vertical" duration={0.75} ease="power3.out" threshold={0.1}>
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div className="rounded-2xl overflow-hidden border border-slate-200/90 shadow-lg bg-slate-100">
               <div className="p-4 sm:p-5 bg-slate-50 border-b border-slate-200 flex flex-wrap items-center justify-between gap-4 text-left">
@@ -549,6 +558,7 @@ const ContactPage = () => {
               </div>
             </div>
           </div>
+          </AnimatedContent>
         </section>
       </main>
 

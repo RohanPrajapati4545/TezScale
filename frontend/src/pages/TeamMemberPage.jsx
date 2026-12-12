@@ -17,6 +17,7 @@ import Navbar from '../Components/Navbar';
 import Footer from '../Components/Footer';
 import ConsultationModal from '../Components/ConsultationModal';
 import AnimatedContent from '../Components/AnimatedContent';
+import StarBorder from '../Components/StarBorder';
 import { teamMembers, getTeamMemberBySlug } from '../data/teamData';
 import { useContent } from '../context/ContentContext';
 import { resolveMediaUrl } from '../api/apiClient';
@@ -229,6 +230,7 @@ const TeamMemberPage = () => {
         {/* Core Domain Expertise & Direct Channels (Shown when projects array is empty) */}
         {(!member.projects || member.projects.length === 0) && (
           <section className="py-16 sm:py-20 bg-white border-b border-slate-200">
+            <AnimatedContent distance={60} direction="vertical" duration={0.75} ease="power3.out" threshold={0.1}>
             <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
               <div className="bg-gradient-to-br from-slate-50 via-white to-sky-50/40 rounded-3xl border border-slate-200 p-8 sm:p-12 shadow-sm text-left space-y-8">
                 <div className="space-y-3">
@@ -274,22 +276,31 @@ const TeamMemberPage = () => {
                   <div className="text-xs text-slate-500">
                     Ready to collaborate with <strong className="text-slate-800">{member.name}</strong> on your growth roadmap?
                   </div>
-                  <button
+                  <StarBorder
                     onClick={() => setModalOpen(true)}
-                    className="inline-flex items-center gap-2 bg-[#00A3E0] hover:bg-[#008bc0] text-white px-6 py-3 rounded-full text-xs font-bold shadow-md shadow-[#00A3E0]/25 transition-all cursor-pointer"
+                    color="#ffffff"
+                    trailColor="#38bdf8"
+                    backgroundColor="#00A3E0"
+                    textColor="#ffffff"
+                    borderColor="rgba(255,255,255,0.25)"
+                    radius={9999}
+                    duration={3.8}
+                    className="inline-flex items-center gap-2 hover:bg-[#008bc0] px-6 py-3 text-xs font-bold shadow-md shadow-[#00A3E0]/25 transition-all"
                   >
                     <span>Book Strategy Session</span>
                     <ArrowRight className="w-4 h-4" />
-                  </button>
+                  </StarBorder>
                 </div>
               </div>
             </div>
+            </AnimatedContent>
           </section>
         )}
 
         {/* Live Projects & Production SaaS Architectures Section */}
         {member.projects && member.projects.length > 0 && (
           <section id="projects" className="py-20 bg-white border-b border-slate-200">
+            <AnimatedContent distance={60} direction="vertical" duration={0.75} ease="power3.out" threshold={0.08}>
             <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
               <div className="text-center max-w-3xl mx-auto space-y-4 mb-14">
                 <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-blue-100 text-blue-700 text-xs font-bold uppercase tracking-wider">
@@ -360,6 +371,7 @@ const TeamMemberPage = () => {
                 ))}
               </div>
             </div>
+            </AnimatedContent>
           </section>
         )}
 

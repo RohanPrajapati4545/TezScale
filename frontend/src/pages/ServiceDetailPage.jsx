@@ -35,6 +35,8 @@ import Footer from '../Components/Footer';
 import ConsultationModal from '../Components/ConsultationModal';
 import PhoneInput from '../Components/PhoneInput';
 import AnimatedCounter from '../Components/AnimatedCounter';
+import AnimatedContent from '../Components/AnimatedContent';
+import StarBorder from '../Components/StarBorder';
 import { servicesData, getServiceBySlug } from '../data/servicesData';
 import apiFetch from '../api/apiClient';
 
@@ -487,7 +489,7 @@ const ServiceDetailPage = () => {
         {/* 4 Metric Counters (With Speed Animated Count-Up) */}
         <section className="py-12 bg-white border-b border-slate-100">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div className="grid grid-cols-2 md:grid-cols-4 gap-4 sm:gap-6 text-left">
+            <AnimatedContent distance={50} direction="vertical" duration={0.7} ease="power3.out" stagger={0.08} threshold={0.1} className="grid grid-cols-2 md:grid-cols-4 gap-4 sm:gap-6 text-left">
               {service.metrics.map((m, idx) => (
                 <div
                   key={idx}
@@ -501,12 +503,13 @@ const ServiceDetailPage = () => {
                   </div>
                 </div>
               ))}
-            </div>
+            </AnimatedContent>
           </div>
         </section>
 
         {/* Core Deliverables & Section 3.1 Targeted Form Grid */}
         <section className="py-20 bg-white">
+          <AnimatedContent distance={60} direction="vertical" duration={0.75} ease="power3.out" threshold={0.08}>
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 text-left">
 
@@ -751,10 +754,17 @@ const ServiceDetailPage = () => {
                       </div>
 
                       {/* Submit Button */}
-                      <button
+                      <StarBorder
                         type="submit"
                         disabled={loading}
-                        className="w-full py-3.5 rounded-full bg-[#00A3E0] hover:bg-[#008bc0] text-white font-bold text-xs sm:text-sm shadow-md shadow-[#00A3E0]/25 transition-all duration-300 flex items-center justify-center gap-2 cursor-pointer hover:scale-[1.01]"
+                        color="#ffffff"
+                        trailColor="#7dd3fc"
+                        backgroundColor="#00A3E0"
+                        textColor="#ffffff"
+                        borderColor="rgba(255,255,255,0.25)"
+                        radius={9999}
+                        duration={3.8}
+                        className="w-full py-3.5 hover:bg-[#008bc0] font-bold text-xs sm:text-sm shadow-md shadow-[#00A3E0]/25 transition-all duration-300 flex items-center justify-center gap-2 hover:scale-[1.01]"
                       >
                         {loading ? (
                           <>
@@ -767,7 +777,7 @@ const ServiceDetailPage = () => {
                             <Send className="w-4 h-4" />
                           </>
                         )}
-                      </button>
+                      </StarBorder>
 
                       <div className="text-[11px] text-center text-slate-400 pt-1">
                         100% Confidential • Fast response within 2 hours
@@ -779,11 +789,13 @@ const ServiceDetailPage = () => {
 
             </div>
           </div>
+          </AnimatedContent>
         </section>
 
         {/* Dedicated Core Technical Engineering Team Section (Featured on Web Development Panel) */}
         {service.slug === 'web-development' && (
           <section className="py-20 bg-slate-50 border-t border-slate-200/80">
+            <AnimatedContent distance={60} direction="vertical" duration={0.75} ease="power3.out" threshold={0.08}>
             <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-left">
               <div className="text-center max-w-3xl mx-auto space-y-4 mb-14">
                 <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-blue-100 text-blue-700 text-xs font-bold uppercase tracking-wider">
@@ -895,12 +907,14 @@ const ServiceDetailPage = () => {
                 ))}
               </div>
             </div>
+            </AnimatedContent>
           </section>
         )}
 
         {/* Dedicated Creative & Video Team Section (Featured on Graphic Design Panel) */}
         {service.slug === 'graphic-design' && (
           <section className="py-20 bg-slate-50 border-t border-slate-200/80">
+            <AnimatedContent distance={60} direction="vertical" duration={0.75} ease="power3.out" threshold={0.08}>
             <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 text-left">
               <div className="text-center max-w-3xl mx-auto space-y-4 mb-12">
                 <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-purple-100 text-purple-700 text-xs font-bold uppercase tracking-wider">
@@ -961,12 +975,14 @@ const ServiceDetailPage = () => {
                 </div>
               </div>
             </div>
+            </AnimatedContent>
           </section>
         )}
 
         {/* Dedicated Easy Cost & Best Quality Website Plans (Featured on Web Development Panel) */}
         {service.slug === 'web-development' && (
           <section className="py-20 bg-white border-t border-slate-200">
+            <AnimatedContent distance={60} direction="vertical" duration={0.75} ease="power3.out" threshold={0.08}>
             <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-left">
               <div className="text-center max-w-3xl mx-auto space-y-4 mb-16">
                 <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-emerald-50 text-emerald-700 text-xs font-bold uppercase tracking-wider">
@@ -1111,12 +1127,14 @@ const ServiceDetailPage = () => {
               </div>
 
             </div>
+            </AnimatedContent>
           </section>
         )}
 
         {/* Featured Live SaaS Platforms & Production Web Applications */}
         {service.liveProjects && service.liveProjects.length > 0 && (
           <section className="py-20 bg-slate-900 text-white border-t border-slate-800">
+            <AnimatedContent distance={60} direction="vertical" duration={0.75} ease="power3.out" threshold={0.08}>
             <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
               <div className="text-center max-w-3xl mx-auto space-y-4 mb-14">
                 <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-sky-500/10 border border-sky-400/30 text-sky-300 text-xs font-bold uppercase tracking-wider">
@@ -1190,11 +1208,13 @@ const ServiceDetailPage = () => {
                 ))}
               </div>
             </div>
+            </AnimatedContent>
           </section>
         )}
 
         {/* Explore Other Services Section */}
         <section className="py-16 bg-slate-50 border-t border-slate-200/80">
+          <AnimatedContent distance={60} direction="vertical" duration={0.75} ease="power3.out" threshold={0.08}>
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-left">
             <div className="flex flex-col sm:flex-row sm:items-end justify-between mb-8 gap-4">
               <div>
@@ -1244,10 +1264,12 @@ const ServiceDetailPage = () => {
               ))}
             </div>
           </div>
+          </AnimatedContent>
         </section>
 
         {/* Bottom CTA Banner */}
         <section className="py-16 bg-gradient-to-r from-blue-700 via-blue-600 to-cyan-600 text-white">
+          <AnimatedContent distance={55} direction="vertical" duration={0.75} ease="power3.out" blur={3} threshold={0.1}>
           <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 text-center space-y-6">
             <h2 className="text-3xl sm:text-4xl font-black tracking-tight">
               Ready to Accelerate With {service.title}?
@@ -1256,24 +1278,41 @@ const ServiceDetailPage = () => {
               Schedule your free 30-minute growth strategy consultation with our senior digital growth architects today.
             </p>
             <div className="flex flex-col sm:flex-row items-center justify-center gap-4 pt-2">
-              <button
+              <StarBorder
                 onClick={() => setModalOpen(true)}
-                className="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-white text-blue-700 hover:bg-slate-100 px-8 py-3.5 rounded-full font-bold text-sm shadow-xl transition-all hover:scale-105 cursor-pointer"
+                theme="light"
+                color="#38bdf8"
+                trailColor="#2563eb"
+                backgroundColor="#ffffff"
+                textColor="#1d4ed8"
+                borderColor="rgba(255,255,255,0.5)"
+                radius={9999}
+                duration={4}
+                className="w-full sm:w-auto inline-flex items-center justify-center gap-2 hover:bg-slate-100 px-8 py-3.5 font-bold text-sm shadow-xl transition-all hover:scale-105"
               >
                 <span>Get Free Consultation</span>
                 <ArrowRight className="w-4 h-4" />
-              </button>
-              <a
+              </StarBorder>
+              <StarBorder
+                as="a"
                 href={whatsappInquiryUrl}
                 target="_blank"
                 rel="noreferrer"
-                className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-8 py-3.5 rounded-full font-bold text-sm bg-white/10 hover:bg-white/20 border border-white/20 text-white backdrop-blur-md transition-all hover:border-emerald-400"
+                color="#34d399"
+                trailColor="#ffffff"
+                backgroundColor="rgba(255,255,255,0.1)"
+                textColor="#ffffff"
+                borderColor="rgba(255,255,255,0.25)"
+                radius={9999}
+                duration={4.2}
+                className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-8 py-3.5 font-bold text-sm hover:bg-white/20 backdrop-blur-md transition-all"
               >
                 <span className="w-2.5 h-2.5 rounded-full bg-emerald-400" />
                 <span>Quick WhatsApp Chat</span>
-              </a>
+              </StarBorder>
             </div>
           </div>
+          </AnimatedContent>
         </section>
       </main>
 
