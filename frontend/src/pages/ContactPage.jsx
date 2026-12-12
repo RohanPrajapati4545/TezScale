@@ -142,7 +142,7 @@ const ContactPage = () => {
         setSuccess(true);
         // Optional pre-filled WhatsApp trigger
         const waMsg = `Hello TezScale, I submitted a consultation inquiry for ${formData.service}. My name is ${cleanName}.`;
-        const waUrl = `https://wa.me/919876543210?text=${encodeURIComponent(waMsg)}`;
+        const waUrl = `https://wa.me/916262778128?text=${encodeURIComponent(waMsg)}`;
 
         setTimeout(() => {
           window.open(waUrl, '_blank');
@@ -158,7 +158,7 @@ const ContactPage = () => {
     }
   };
 
-  const whatsappUrl = `https://wa.me/919876543210?text=${encodeURIComponent(
+  const whatsappUrl = `https://wa.me/916262778128?text=${encodeURIComponent(
     'Hello TezScale, I am interested in growing my business digitally. Can we discuss your services?'
   )}`;
 
@@ -281,8 +281,8 @@ const ContactPage = () => {
                     <Phone className="w-5 h-5 text-blue-600 flex-shrink-0 mt-0.5" />
                     <div>
                       <div className="text-xs font-bold text-slate-500 uppercase">Phone & WhatsApp</div>
-                      <a href="tel:+919876543210" className="text-sm font-extrabold text-slate-900 hover:text-blue-600">
-                        +91 98765 43210
+                      <a href="tel:+916262778128" className="text-sm font-extrabold text-slate-900 hover:text-blue-600">
+                        +91 62627 78128
                       </a>
                     </div>
                   </div>
@@ -447,7 +447,7 @@ const ContactPage = () => {
                             <option>Website Builder & Development</option>
                             <option>Graphic Design & Brand Kits</option>
                             <option>Digital Marketing Support (SEO)</option>
-                            <option>E-Commerce Enablement</option>
+                            <option>E-Commerce Enablement & Scaling</option>
                             <option>Export-Import Setup & Consulting</option>
                           </select>
                         </div>

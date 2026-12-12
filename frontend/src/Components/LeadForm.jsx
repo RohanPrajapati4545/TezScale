@@ -214,10 +214,10 @@ const LeadForm = () => {
               onChange={handleChange}
               className="w-full pl-10 pr-3 py-2.5 bg-white text-slate-900 rounded-xl text-xs font-semibold focus:outline-none focus:ring-2 focus:ring-blue-500"
             >
-              <option value="Website Builder & Development">Website Builder & Dev</option>
-              <option value="Graphic Design">Graphic Design</option>
-              <option value="Digital Marketing Support">SEO & Digital Marketing</option>
-              <option value="E-commerce Support">E-commerce Support</option>
+              <option value="Website Builder & Development">Website Builder & Development</option>
+              <option value="Graphic Design & Brand Kits">Graphic Design & Brand Kits</option>
+              <option value="Digital Marketing Support (SEO)">Digital Marketing Support (SEO)</option>
+              <option value="E-Commerce Enablement & Scaling">E-Commerce Enablement & Scaling</option>
               <option value="Export-Import Setup & Consulting">Export-Import Setup & Consulting</option>
             </select>
           </div>

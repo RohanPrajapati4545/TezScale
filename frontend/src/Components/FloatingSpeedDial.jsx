@@ -23,7 +23,7 @@ const FloatingSpeedDial = ({ onOpenConsultation }) => {
   }, [isOpen]);
 
   // Actions
-  const whatsappUrl = `https://wa.me/919876543210?text=${encodeURIComponent(
+  const whatsappUrl = `https://wa.me/916262778128?text=${encodeURIComponent(
     'Hello TezScale, I am interested in growing my business digitally. Can we discuss your services?'
   )}`;
 
@@ -39,7 +39,7 @@ const FloatingSpeedDial = ({ onOpenConsultation }) => {
 
   const handleCall = () => {
     setIsOpen(false);
-    window.location.href = 'tel:+919876543210';
+    window.location.href = 'tel:+916262778128';
   };
 
   return (
@@ -70,7 +70,7 @@ const FloatingSpeedDial = ({ onOpenConsultation }) => {
               Call Us
             </div>
             <a
-              href="tel:+919876543210"
+              href="tel:+916262778128"
               aria-label="Call TezScale directly"
               onClick={(e) => e.stopPropagation()}
               className="w-12 h-12 rounded-full bg-[#00A3E0] hover:bg-[#008bc0] text-white flex items-center justify-center shadow-lg transition-all cursor-pointer"

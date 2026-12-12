@@ -184,7 +184,7 @@ const Hero = ({ onOpenConsultation }) => {
 
           {/* Secondary CTA Button: Chat on WhatsApp */}
           <a
-            href="https://wa.me/919876543210?text=Hi%20TezScale%20team,%20I%20want%20to%20get%20more%20customer%20inquiries%20for%20my%20business."
+            href="https://wa.me/916262778128?text=Hi%20TezScale%20team,%20I%20want%20to%20get%20more%20customer%20inquiries%20for%20my%20business."
             target="_blank"
             rel="noopener noreferrer"
             className="w-full sm:w-auto justify-center px-6 sm:px-7 py-3.5 min-h-[48px] rounded-full bg-white/[0.08] hover:bg-white/[0.15] backdrop-blur-md border border-white/25 hover:border-white/40 text-white font-sans font-semibold text-[15px] transition-all duration-300 flex items-center gap-2 cursor-pointer shadow-sm hover:scale-[1.02] active:scale-[0.99]"

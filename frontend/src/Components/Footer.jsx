@@ -46,7 +46,7 @@ const Footer = ({ onOpenConsultation }) => {
 
   // WhatsApp routing directly linked to verified number or instant chat
   const phoneDigits = (contact.whatsapp || contact.phone || '').replace(/\D/g, '');
-  const cleanWaNumber = phoneDigits && !phoneDigits.includes('98765') ? phoneDigits : '919876543210';
+  const cleanWaNumber = phoneDigits && !phoneDigits.includes('98765') ? phoneDigits : '916262778128';
   const whatsappUrl = `https://wa.me/${cleanWaNumber}?text=${encodeURIComponent(
     'Hello TezScale, I am interested in growing my business digitally. Can we discuss your services?'
   )}`;
@@ -164,10 +164,10 @@ const Footer = ({ onOpenConsultation }) => {
           <div className="lg:col-span-3 space-y-4">
             <h3 className="text-xs font-bold text-white uppercase tracking-wider">Our Core Pillars</h3>
             <ul className="space-y-2.5 text-xs text-slate-300 font-medium">
-              <li><Link to="/services/web-development" className="hover:text-[#00A3E0] transition-colors">Website Builder & Dev</Link></li>
+              <li><Link to="/services/web-development" className="hover:text-[#00A3E0] transition-colors">Website Builder & Development</Link></li>
               <li><Link to="/services/graphic-design" className="hover:text-[#00A3E0] transition-colors">Graphic Design & Brand Kits</Link></li>
               <li><Link to="/services/digital-marketing" className="hover:text-[#00A3E0] transition-colors">Digital Marketing Support (SEO)</Link></li>
-              <li><Link to="/services/ecommerce" className="hover:text-[#00A3E0] transition-colors">E-commerce Enablement</Link></li>
+              <li><Link to="/services/ecommerce" className="hover:text-[#00A3E0] transition-colors">E-Commerce Enablement & Scaling</Link></li>
               <li><Link to="/services/export-import-setup-consulting" className="hover:text-[#00A3E0] transition-colors">Export-Import Setup & Consulting</Link></li>
             </ul>
           </div>
@@ -178,8 +178,8 @@ const Footer = ({ onOpenConsultation }) => {
             <ul className="space-y-2.5 text-xs text-slate-300 font-medium">
               <li className="flex items-center gap-2.5">
                 <Phone className="w-4 h-4 text-[#0EA5E9] flex-shrink-0" />
-                <a href={contact.phone && !contact.phone.includes('98765') ? `tel:${contact.phone.replace(/\s+/g, '')}` : whatsappUrl} className="hover:text-white">
-                  {contact.phone && !contact.phone.includes('98765') ? contact.phone : '+91 (Indore Desk) • Chat on WhatsApp'}
+                <a href={contact.phone && !contact.phone.includes('98765') ? `tel:${contact.phone.replace(/\s+/g, '')}` : 'tel:+916262778128'} className="hover:text-white">
+                  {contact.phone && !contact.phone.includes('98765') ? contact.phone : '+91 62627 78128'}
                 </a>
               </li>
               <li className="flex items-center gap-2.5">

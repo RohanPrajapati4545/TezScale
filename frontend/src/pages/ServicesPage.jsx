@@ -30,11 +30,11 @@ const detailedServices = [
   {
     id: 'web-dev',
     slug: 'web-development',
-    title: 'Business Website Development',
-    category: 'Fast & Mobile-Ready Websites',
+    title: 'Website Builder & Development',
+    category: 'Engineering & Conversion UI',
     icon: <Code2 className="w-6 h-6 text-blue-600" />,
-    badge: 'Indore • Transparent Pricing & 2-Day Live Demo',
-    desc: 'Custom, easy-to-use websites for Indian businesses. Designed to load in under 1 second even on mobile data and convert visitors into direct inquiries.',
+    badge: 'Indore • Low Pricing & Fast 2-Day Delivery',
+    desc: 'High-speed, responsive & SEO-optimized websites built to turn visitors into phone calls and WhatsApp inquiries with fast 2-day delivery.',
     deliverables: [
       'Opens in under 1 second even on mobile data',
       '1-Click WhatsApp Chat Button for Instant Customer Inquiries',
@@ -48,11 +48,11 @@ const detailedServices = [
   {
     id: 'graphic-design',
     slug: 'graphic-design',
-    title: 'Logo, Branding & Ad Design',
-    category: 'Brand Identity & Ad Posters',
+    title: 'Graphic Design & Brand Kits',
+    category: 'Visual Identity & Ad Creatives',
     icon: <Palette className="w-6 h-6 text-purple-600" />,
     badge: 'Scroll-Stopping Creatives',
-    desc: 'Clean, modern visual branding that builds instant credibility with customers—from your company logo to daily social media and ad creatives.',
+    desc: 'High-converting ad creatives, logos, social media posters, and complete visual identities that make your business look trustworthy.',
     deliverables: [
       'Complete brand kit (logo, colors, and clean fonts)',
       'High-converting Facebook & Instagram ad posters',
@@ -66,11 +66,11 @@ const detailedServices = [
   {
     id: 'digital-marketing',
     slug: 'digital-marketing',
-    title: 'Local SEO & Google Maps Ranking',
-    category: 'Local Search & Google Ranking',
+    title: 'Digital Marketing Support (SEO)',
+    category: 'Search Engine Dominance',
     icon: <Megaphone className="w-6 h-6 text-emerald-600" />,
     badge: 'Indore Google Maps Top 3',
-    desc: 'Get found by local customers actively searching for your services on Google Search and Google Maps—without paying for every single click.',
+    desc: 'Google Maps Top 3 & local search dominance so nearby customers find, trust, and contact your business first.',
     deliverables: [
       'Google Business Profile (Google Maps) optimization',
       'Ranking for high-buying local keywords in your city',
@@ -84,11 +84,11 @@ const detailedServices = [
   {
     id: 'ecommerce',
     slug: 'ecommerce',
-    title: 'Online Store (E-Commerce) Setup',
-    category: 'E-Commerce Store & Sales',
+    title: 'E-Commerce Enablement & Scaling',
+    category: 'Direct-to-Consumer Growth',
     icon: <ShoppingCart className="w-6 h-6 text-amber-500" />,
     badge: 'UPI & 1-Step Checkout',
-    desc: 'Complete online stores with UPI/card payment gateways, shipping setup, and easy 1-step checkout to grow your product sales.',
+    desc: 'Frictionless checkout, UPI/card gateways, shipping integration, and cart recovery funnels built to scale your online product sales.',
     deliverables: [
       'Fast mobile storefront with 1-step direct checkout',
       'Instant Razorpay/UPI, Cards, and NetBanking setup',
@@ -102,11 +102,11 @@ const detailedServices = [
   {
     id: 'export-import-setup-consulting',
     slug: 'export-import-setup-consulting',
-    title: 'Export-Import Setup, Buyer Research & Customs Consulting',
+    title: 'Export-Import Setup & Consulting',
     category: 'INTERNATIONAL TRADE, EXIM & CUSTOMS COMPLIANCE',
     icon: <Globe className="w-6 h-6 text-[#00A3E0]" />,
     badge: 'Indore & Pan-India • DGFT & Customs',
-    desc: 'Complete B2B export-import consulting for Indian manufacturers, traders, and startups. From DGFT IEC registration and verified international buyer sourcing to export documentation, landed cost calculation, and customs clearance.',
+    desc: 'DGFT IEC registration, verified international buyer sourcing, EXIM documentation, and smooth customs clearance for B2B growth.',
     deliverables: [
       'Complete Export-Import setup (IEC, RCMC, AD Code & GST LUT registration)',
       'International product demand & verified global B2B buyer research',

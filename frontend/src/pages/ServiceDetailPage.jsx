@@ -322,7 +322,7 @@ const ServiceDetailPage = () => {
           `Hi TezScale, I just submitted an inquiry for "${service.title}". My name is ${formData.name} (${formData.businessType}). Looking forward to our growth consultation.`
         );
         setTimeout(() => {
-          window.open(`https://wa.me/919876543210?text=${waText}`, '_blank');
+          window.open(`https://wa.me/916262778128?text=${waText}`, '_blank');
         }, 1200);
       } else {
         const data = await res.json().catch(() => ({}));
@@ -335,7 +335,7 @@ const ServiceDetailPage = () => {
     }
   };
 
-  const whatsappInquiryUrl = `https://wa.me/919876543210?text=${encodeURIComponent(
+  const whatsappInquiryUrl = `https://wa.me/916262778128?text=${encodeURIComponent(
     `Hi TezScale, I want to learn more about "${service.title}". Please share case studies and roadmap.`
   )}`;
 

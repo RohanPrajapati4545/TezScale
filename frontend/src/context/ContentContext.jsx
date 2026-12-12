@@ -129,8 +129,8 @@ export const defaultSiteContent = {
     {
       id: 'export-import-setup-consulting',
       slug: 'export-import-setup-consulting',
-      title: 'Export-Import Setup, Buyer Research & Customs Consulting',
-      desc: 'Complete B2B export-import consulting for Indian manufacturers, traders, and startups. From DGFT IEC registration and verified international buyer sourcing to export documentation, landed cost calculation, and customs clearance.',
+      title: 'Export-Import Setup & Consulting',
+      desc: 'DGFT IEC registration, verified international buyer sourcing, EXIM documentation, and smooth customs clearance for B2B growth.',
       icon: 'Globe',
       iconName: 'Globe',
       badgeBg: 'bg-cyan-600 text-white',
@@ -477,8 +477,8 @@ export const defaultSiteContent = {
     buttonText: 'Get a Free Consultation',
   },
   contactInfo: {
-    phone: '+91 98765 43210',
-    whatsapp: '+91 98765 43210',
+    phone: '+91 62627 78128',
+    whatsapp: '+91 62627 78128',
     email: 'hello@tezscale.com',
     location: 'Indore, MP, India',
     businessHours: 'Monday - Saturday: 9:00 AM - 7:00 PM',

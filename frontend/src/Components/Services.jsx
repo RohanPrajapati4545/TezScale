@@ -57,40 +57,40 @@ const defaultCardColors = [
 
 const defaultHomepageServices = [
   {
-    title: 'Business Website Development',
-    desc: 'Fast, mobile-friendly websites built to turn visitors into phone calls and WhatsApp inquiries—ready for preview in 2 days.',
+    title: 'Website Builder & Development',
+    desc: 'High-speed, responsive & SEO-optimized websites built to turn visitors into phone calls and WhatsApp inquiries with fast 2-day delivery.',
     actionText: 'Explore Website Plans',
     slug: 'web-development',
     icon: 'Code',
     badgeBg: 'bg-[#00A3E0] text-white shadow-[#00A3E0]/25'
   },
   {
-    title: 'Logo, Branding & Ad Design',
-    desc: 'Professional logos, social media posters, brochures, and high-converting ad creatives that make your business look trustworthy.',
+    title: 'Graphic Design & Brand Kits',
+    desc: 'High-converting ad creatives, logos, social media posters, and complete visual identities that make your business look trustworthy.',
     actionText: 'See Design Packages',
     slug: 'graphic-design',
     icon: 'Palette',
     badgeBg: 'bg-purple-600 text-white shadow-purple-500/25'
   },
   {
-    title: 'Local SEO & Google Maps Ranking',
-    desc: 'Rank in the Top 3 on Google Maps and Google Search so nearby customers find and call your business first.',
+    title: 'Digital Marketing Support (SEO)',
+    desc: 'Google Maps Top 3 & local search dominance so nearby customers find, trust, and contact your business first.',
     actionText: 'Boost Google Ranking',
     slug: 'digital-marketing',
     icon: 'Megaphone',
     badgeBg: 'bg-emerald-500 text-white shadow-emerald-500/25'
   },
   {
-    title: 'Online Store (E-Commerce) Setup',
-    desc: 'Complete online stores with UPI/card payment gateways, shipping setup, and easy 1-step checkout to grow your product sales.',
+    title: 'E-Commerce Enablement & Scaling',
+    desc: 'Frictionless checkout, UPI/card gateways, shipping integration, and cart recovery funnels built to scale your online product sales.',
     actionText: 'Launch Online Store',
     slug: 'ecommerce',
     icon: 'ShoppingCart',
     badgeBg: 'bg-amber-500 text-white shadow-amber-500/25'
   },
   {
-    title: 'Export-Import Setup, Buyer Research & Customs Consulting',
-    desc: 'Complete B2B export-import consulting for Indian manufacturers, traders, and startups—from DGFT IEC registration and verified buyer sourcing to EXIM documentation and customs clearance.',
+    title: 'Export-Import Setup & Consulting',
+    desc: 'DGFT IEC registration, verified international buyer sourcing, EXIM documentation, and smooth customs clearance for B2B growth.',
     actionText: 'View Details & Pricing',
     slug: 'export-import-setup-consulting',
     icon: 'Globe',

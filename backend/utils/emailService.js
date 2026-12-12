@@ -152,7 +152,7 @@ export const sendLeadEmails = async (lead) => {
             <li>Transparent timeline, ROI forecast, and actionable execution plan</li>
           </ul>
 
-          <p>If you have any urgent queries, feel free to reply directly to this email or connect on WhatsApp at <a href="https://wa.me/919876543210" style="color: #00A3E0; font-weight: bold;">+91 98765 43210</a>.</p>
+          <p>If you have any urgent queries, feel free to reply directly to this email or connect on WhatsApp at <a href="https://wa.me/916262778128" style="color: #00A3E0; font-weight: bold;">+91 62627 78128</a>.</p>
 
           <p style="margin-top: 24px;">To your digital growth,<br><strong>Team TezScale</strong></p>
         </div>
