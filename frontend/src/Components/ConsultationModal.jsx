@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { X, CheckCircle2, User, Briefcase, Loader2, Lock, ArrowRight } from 'lucide-react';
+import { X, CheckCircle2, User, Mail, Briefcase, Loader2, Lock, ArrowRight } from 'lucide-react';
 import apiFetch from '../api/apiClient';
 import PhoneInput from './PhoneInput';
 
@@ -10,6 +10,7 @@ const ConsultationModal = ({ isOpen, onClose }) => {
   const [phoneNumber, setPhoneNumber] = useState('');
   const [formData, setFormData] = useState({
     name: '',
+    email: '',
     businessType: 'Doctor / Clinic',
   });
   const [consent, setConsent] = useState(true);
@@ -63,10 +64,16 @@ const ConsultationModal = ({ isOpen, onClose }) => {
     setError('');
 
     const cleanName = formData.name.trim();
+    const cleanEmail = formData.email.trim().toLowerCase();
     const cleanDigits = phoneNumber.trim();
 
     if (!cleanName || cleanName.length < 2) {
       setError('Please enter your full name (minimum 2 characters)');
+      return;
+    }
+
+    if (!cleanEmail || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(cleanEmail)) {
+      setError('Please enter a valid email address');
       return;
     }
 
@@ -88,6 +95,7 @@ const ConsultationModal = ({ isOpen, onClose }) => {
     const fullWhatsapp = `${countryCode} ${cleanDigits}`;
     const payload = {
       name: cleanName,
+      email: cleanEmail,
       whatsapp: fullWhatsapp,
       phone: fullWhatsapp,
       phoneNumber: fullWhatsapp,
@@ -114,6 +122,7 @@ const ConsultationModal = ({ isOpen, onClose }) => {
             setPhoneNumber('');
             setFormData({
               name: '',
+              email: '',
               businessType: 'Doctor / Clinic',
             });
           }, 350);
@@ -215,7 +224,28 @@ const ConsultationModal = ({ isOpen, onClose }) => {
                 </div>
               </div>
 
-              {/* Field 2: WhatsApp Number */}
+              {/* Field 2: Business Email */}
+              <div>
+                <label htmlFor="modal-email" className="block font-sans font-semibold text-[13px] text-slate-200 mb-1.5">
+                  Email Address <span className="text-[#0EA5E9]">*</span>
+                </label>
+                <div className="relative">
+                  <Mail className="w-4 h-4 text-sky-400 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
+                  <input
+                    id="modal-email"
+                    aria-label="Email Address"
+                    type="email"
+                    name="email"
+                    required
+                    value={formData.email}
+                    onChange={handleChange}
+                    placeholder="shubham@business.com"
+                    className="w-full pl-9 pr-3.5 py-2.5 bg-slate-800/80 hover:bg-slate-800 border border-slate-700 rounded-xl font-sans text-sm text-white placeholder:text-slate-400 font-medium focus:ring-1 focus:ring-[#0EA5E9] focus:border-[#0EA5E9] focus:outline-none transition-all"
+                  />
+                </div>
+              </div>
+
+              {/* Field 3: WhatsApp Number */}
               <div>
                 <label htmlFor="modal-phone-input" className="block font-sans font-semibold text-[13px] text-slate-200 mb-1.5">
                   WhatsApp Number <span className="text-[#0EA5E9]">*</span>
